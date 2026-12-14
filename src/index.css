@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Brand Green & White Palette harmonized to ERP Tech Pro logo (#8CC63F & #243442) */
+  --color-emerald-50: #f5fbee;
+  --color-emerald-100: #e7f6d5;
+  --color-emerald-200: #cfedae;
+  --color-emerald-300: #afe07d;
+  --color-emerald-400: #8cc63f;
+  --color-emerald-500: #72b325;
+  --color-emerald-600: #599318;
+  --color-emerald-700: #447313;
+  --color-emerald-800: #375b14;
+  --color-emerald-900: #253f12;
+  --color-emerald-950: #142409;
+
+  --color-ink-950: #142029;
+  --color-ink-900: #1d2b36;
+  --color-ink-700: #334854;
+  --color-ink-500: #556b77;
+  --color-ink-300: #90a4af;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #142029;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Custom Utility Classes for ERP Tech Pro Logo-Matched Green & White Theme */
+.bg-grid-emerald {
+  background-image:
+    linear-gradient(to right, rgba(114, 179, 37, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(114, 179, 37, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-grid-emerald-dark {
+  background-image:
+    linear-gradient(to right, rgba(140, 198, 63, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 198, 63, 0.09) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-mesh-light {
+  background:
+    radial-gradient(at 15% 15%, rgba(140, 198, 63, 0.14) 0px, transparent 52%),
+    radial-gradient(at 88% 12%, rgba(175, 224, 125, 0.18) 0px, transparent 48%),
+    radial-gradient(at 55% 85%, rgba(89, 147, 24, 0.08) 0px, transparent 55%),
+    #ffffff;
+}
+
+.bg-mesh-emerald {
+  background:
+    radial-gradient(at 12% 20%, rgba(140, 198, 63, 0.24) 0px, transparent 52%),
+    radial-gradient(at 88% 75%, rgba(114, 179, 37, 0.18) 0px, transparent 50%),
+    linear-gradient(145deg, #17242d 0%, #1e3124 55%, #162520 100%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(114, 179, 37, 0.16);
+  box-shadow:
+    0 12px 36px -10px rgba(29, 43, 54, 0.08),
+    0 2px 8px -2px rgba(89, 147, 24, 0.06);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-dark {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(207, 237, 174, 0.2);
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #375b14 0%, #599318 48%, #8cc63f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Marquee Keyframes */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5fbee;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #afe07d;
+  border-radius: 999px;
+  border: 2px solid #f5fbee;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #599318;
+}
