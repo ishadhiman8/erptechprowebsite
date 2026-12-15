@@ -27,9 +27,9 @@ export default function Navbar({ onOpenQuote }) {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${scrolled
-        ? 'glass-nav border-b border-emerald-900/10 shadow-[0_8px_30px_rgba(29,43,54,0.07)] py-2.5'
-        : 'bg-white/75 backdrop-blur-md border-b border-transparent py-3.5'
+      className={`fixed top-0 inset-x-0 z-40 bg-white transition-all duration-300 ${scrolled
+        ? 'border-b border-emerald-900/10 shadow-[0_8px_30px_rgba(29,43,54,0.07)] py-2.5'
+        : 'border-b border-emerald-100 py-3.5'
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
@@ -53,7 +53,7 @@ export default function Navbar({ onOpenQuote }) {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1 bg-emerald border border-emerald-600/15 px-2 py-1.5 rounded-full">
+        <nav className="relative isolate hidden lg:flex items-center gap-1 bg-[#F6FBF8] border border-emerald-200 px-2 py-1.5 rounded-full">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
@@ -111,7 +111,7 @@ export default function Navbar({ onOpenQuote }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden overflow-hidden bg-white/95 backdrop-blur-xl border-b border-emerald-100"
+            className="lg:hidden overflow-hidden bg-white border-b border-emerald-100"
           >
             <div className="max-w-7xl mx-auto px-4 py-5 flex flex-col gap-1.5">
               {NAV_LINKS.map((link) => (

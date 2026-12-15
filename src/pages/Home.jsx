@@ -281,7 +281,7 @@ export default function Home({ onOpenQuote }) {
                 key={tech.name}
                 className="group rounded-2xl bg-white/[0.04] hover:bg-white/[0.1] border border-emerald-300/18 hover:border-emerald-400/60 p-6 flex flex-col items-center justify-center text-center transition-all duration-200 hover:-translate-y-1"
               >
-                <div className="w-12 h-12 flex items-center justify-center mb-3.5 group-hover:scale-110 transition-transform duration-200">
+                <div className="w-12 h-12 flex items-center justify-center mb-0.5 group-hover:scale-110 transition-transform duration-200">
                   <TechIcon name={tech.name} className="w-10 h-10" dark />
                 </div>
                 <h3 className="font-extrabold text-white text-sm sm:text-base">{tech.name}</h3>

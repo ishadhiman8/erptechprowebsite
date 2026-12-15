@@ -9,11 +9,13 @@ const QUICK_LINKS = [
   { to: '/about', label: 'About Us' },
   { to: '/services', label: 'Services' },
   { to: '/projects', label: 'Our Projects' },
-  { to: '/technologies', label: 'Technologies' },
-  { to: '/process', label: 'Our Process' },
   { to: '/blog', label: 'Blog' },
   { to: '/faq', label: 'FAQs' },
-  { to: '/contact', label: 'Contact Us' },
+];
+
+const EXTRA_CAPABILITIES = [
+  { to: '/services#website-seo', label: 'Website Ranking' },
+  { to: '/services#website-seo', label: 'Page Ranking' },
 ];
 
 export default function Footer({ onOpenQuote }) {
@@ -72,7 +74,7 @@ export default function Footer({ onOpenQuote }) {
             <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-3">
               Company Pages
             </h4>
-            <ul className="space-y-2 leading-snug">
+            <ul className="space-y-3 leading-snug">
               {QUICK_LINKS.map((item) => (
                 <li key={item.to}>
                   <Link
@@ -91,7 +93,7 @@ export default function Footer({ onOpenQuote }) {
             <h4 className="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-3">
               Core Capabilities
             </h4>
-            <ul className="space-y-4 leading-snug">
+            <ul className="space-y-3 leading-snug">
               {SERVICES.map((svc) => (
                 <li key={svc.id}>
                   <Link
@@ -99,6 +101,16 @@ export default function Footer({ onOpenQuote }) {
                     className="text-sm text-emerald-100/80 hover:text-emerald-300 transition-colors whitespace-nowrap"
                   >
                     {svc.title}
+                  </Link>
+                </li>
+              ))}
+              {EXTRA_CAPABILITIES.map((cap) => (
+                <li key={cap.label}>
+                  <Link
+                    to={cap.to}
+                    className="text-sm text-emerald-100/80 hover:text-emerald-300 transition-colors whitespace-nowrap"
+                  >
+                    {cap.label}
                   </Link>
                 </li>
               ))}
@@ -185,18 +197,20 @@ export default function Footer({ onOpenQuote }) {
         {/* Bottom Copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-100/60">
           <p>
-            © {CURRENT_YEAR} {COMPANY.fullName} ({COMPANY.domain}). All rights reserved.
+            © {CURRENT_YEAR} {COMPANY.fullName} . All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <Link to="/contact" className="hover:text-emerald-300 transition-colors">
-              Privacy Policy
-            </Link>
-            <Link to="/contact" className="hover:text-emerald-300 transition-colors">
-              Terms of Service
-            </Link>
-            <Link to="/process" className="hover:text-emerald-300 transition-colors">
-              Security &amp; SLA
-            </Link>
+          <div className="flex items-center space-x-4">
+            <span className="text-emerald-100/60">
+              Design by{' '}
+              <a
+                href="https://erptechpro.com/"
+                target="_blank"
+                rel="noreferrer"
+                className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors"
+              >
+                ERP Tech Pro
+              </a>
+            </span>
           </div>
         </div>
       </div>
