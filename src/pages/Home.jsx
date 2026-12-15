@@ -439,8 +439,8 @@ export default function Home({ onOpenQuote }) {
                     onClick={() => setTestimonialIdx(idx)}
                     aria-label={`Go to testimonial slide ${idx + 1}`}
                     className={`h-2.5 rounded-full transition-all cursor-pointer ${activeSlide === idx
-                        ? 'w-7 bg-emerald-600'
-                        : 'w-2.5 bg-emerald-200 hover:bg-emerald-400'
+                      ? 'w-7 bg-emerald-600'
+                      : 'w-2.5 bg-emerald-200 hover:bg-emerald-400'
                       }`}
                   />
                 ))}

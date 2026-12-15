@@ -80,11 +80,10 @@ export default function Faq({ onOpenQuote }) {
                 return (
                   <div
                     key={faq.question}
-                    className={`rounded-2xl border transition-all ${
-                      isOpen
+                    className={`rounded-2xl border transition-all ${isOpen
                         ? 'border-emerald-400 bg-[#F7FCF9] shadow-sm'
                         : 'border-emerald-100 bg-white hover:border-emerald-200'
-                    }`}
+                      }`}
                   >
                     <button
                       type="button"
@@ -99,9 +98,8 @@ export default function Faq({ onOpenQuote }) {
                         {faq.question}
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 text-emerald-600 shrink-0 transition-transform duration-300 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
+                        className={`w-5 h-5 text-emerald-600 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''
+                          }`}
                       />
                     </button>
                     <AnimatePresence initial={false}>
