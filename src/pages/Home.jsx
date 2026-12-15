@@ -379,29 +379,29 @@ export default function Home({ onOpenQuote }) {
                     key={item.author}
                     className="w-full md:w-1/2 lg:w-1/3 shrink-0 px-3.5"
                   >
-                    <div className="h-full rounded-3xl bg-white border border-emerald-100 p-7 shadow-sm hover:shadow-xl hover:shadow-emerald-900/6 transition-all flex flex-col justify-between">
+                    <div className="h-full rounded-2xl bg-white border border-emerald-100 p-5 shadow-sm hover:shadow-xl hover:shadow-emerald-900/6 transition-all flex flex-col justify-between">
                       <div>
-                        <div className="flex items-center justify-between mb-5">
+                        <div className="flex items-center justify-between mb-3">
                           <div className="flex items-center gap-1">
                             {[...Array(5)].map((_, i) => (
                               <Star
                                 key={i}
-                                className="w-4 h-4 fill-emerald-500 text-emerald-500"
+                                className="w-3.5 h-3.5 fill-emerald-500 text-emerald-500"
                               />
                             ))}
                           </div>
-                          <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
+                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
                             {item.metric}
                           </span>
                         </div>
-                        <Quote className="w-8 h-8 text-emerald-200 mb-3" />
-                        <p className="text-sm sm:text-base text-[#1e3a2e] leading-relaxed">
+                        <Quote className="w-6 h-6 text-emerald-200 mb-2" />
+                        <p className="text-sm text-[#1e3a2e] leading-snug">
                           “{item.quote}”
                         </p>
                       </div>
 
-                      <div className="mt-4 border-t border-emerald-50 flex items-center gap-3.5">
-                        <div className="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-600 to-emerald-800 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                      <div className="mt-3.5 pt-3 border-t border-emerald-50 flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-600 to-emerald-800 text-white font-bold text-xs flex items-center justify-center shrink-0">
                           {item.author
                             .split(' ')
                             .map((n) => n[0])
