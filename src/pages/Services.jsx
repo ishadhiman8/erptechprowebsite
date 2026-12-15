@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle2,
-  Clock,
   Sparkles,
   Users,
   Briefcase,
@@ -103,10 +102,6 @@ export default function Services({ onOpenQuote }) {
                       <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-100/70 px-3 py-1 rounded-full">
                         {String(index + 1).padStart(2, '0')} • {service.badge}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#557365]">
-                        <Clock className="w-3.5 h-3.5 text-emerald-600" />
-                        Typical Timeline: {service.timeline}
-                      </span>
                     </div>
 
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-[#142029]">
@@ -130,12 +125,9 @@ export default function Services({ onOpenQuote }) {
 
                   <div className="lg:col-span-5 rounded-2xl bg-white border border-emerald-100 p-6 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between pb-3 mb-4 border-b border-emerald-50">
+                      <div className="pb-3 mb-4 border-b border-emerald-50">
                         <span className="text-xs font-bold uppercase tracking-wider text-[#557365]">
                           Key Deliverables
-                        </span>
-                        <span className="text-xs font-extrabold text-emerald-700">
-                          {service.metric}
                         </span>
                       </div>
                       <ul className="space-y-2.5">
