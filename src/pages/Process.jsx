@@ -279,9 +279,7 @@ export default function Process({ onOpenQuote }) {
                           </h2>
                         </div>
                       </div>
-                      <span className="self-start md:self-auto px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-                        {phase.duration}
-                      </span>
+
                     </div>
 
                     <p className="text-sm sm:text-base text-[#426053] leading-relaxed">

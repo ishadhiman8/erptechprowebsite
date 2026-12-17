@@ -53,6 +53,7 @@ export default function TechIcon({ name, className = 'w-10 h-10', dark = false }
         </svg>
       );
 
+    case 'React':
     case 'React.js':
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">

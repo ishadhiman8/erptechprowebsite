@@ -27,9 +27,24 @@ import {
   TechMarqueeStrip,
   TiltCard,
 } from '../components/MotionPrimitives';
-import { COMPANY, PROCESS_STEPS, PROJECTS, SERVICES } from '../data/siteData';
+import { COMPANY, PROCESS_STEPS, PROJECTS, SERVICES, TECH_STACKS } from '../data/siteData';
 
 const STEP_ICONS = [Search, PenTool, Code2, Zap, Rocket, RefreshCw];
+
+const FULLPAGE_PROJECT_IDS = new Set([
+  'srlmic-school-website',
+  'tallysre-business-web',
+  'elitecode-academy-portal',
+  'brightstar-academy-site',
+  'vidyainfocom-portfolio',
+  'ncbe-institute-website',
+  'rciup-coaching-website',
+]);
+
+const EXTRA_SERVICE_TECHS = {
+  'website-design': ['Bootstrap'],
+  'software-development': ['Git', 'GitHub'],
+};
 
 export default function ServiceDetail({ onOpenQuote }) {
   const { serviceId } = useParams();
@@ -40,16 +55,25 @@ export default function ServiceDetail({ onOpenQuote }) {
     return <Navigate to="/services" replace />;
   }
 
-  const matchingProjects = PROJECTS.filter((p) =>
-    p.tech.some((t) => t.toLowerCase().includes(service.title.toLowerCase()))
-  ).slice(0, 3);
+  const stackGroup = TECH_STACKS.find((g) => g.id === service.id);
+  const serviceTechs = Array.from(
+    new Set([
+      ...(stackGroup ? stackGroup.items.map((item) => item.name) : []),
+      ...service.tech.map((t) => (t === 'React' ? 'React.js' : t)),
+      ...(EXTRA_SERVICE_TECHS[service.id] || []),
+    ])
+  );
 
+  const fullPageProjects = PROJECTS.filter((p) => FULLPAGE_PROJECT_IDS.has(p.id));
+  const matchingFullPage = fullPageProjects.filter((p) =>
+    p.tech.some((t) => t.toLowerCase().includes(service.title.toLowerCase()))
+  );
   const deliveredProjects =
-    matchingProjects.length >= 3
-      ? matchingProjects
+    matchingFullPage.length >= 3
+      ? matchingFullPage.slice(0, 3)
       : [
-          ...matchingProjects,
-          ...PROJECTS.filter((p) => !matchingProjects.some((m) => m.id === p.id)),
+          ...matchingFullPage,
+          ...fullPageProjects.filter((p) => !matchingFullPage.some((m) => m.id === p.id)),
         ].slice(0, 3);
 
   const otherServices = SERVICES.filter((s) => s.id !== service.id);
@@ -273,7 +297,11 @@ export default function ServiceDetail({ onOpenQuote }) {
       </section>
 
       {/* 3. DARK EMERALD TECH MARQUEE STRIP */}
-      <TechMarqueeStrip dark />
+      <TechMarqueeStrip
+        dark
+        techs={serviceTechs}
+        subtitle={`technologies for ${service.title}`}
+      />
 
       {/* 4. PROJECTS WE HAVE DELIVERED */}
       <section className="py-12 lg:py-16 bg-white">

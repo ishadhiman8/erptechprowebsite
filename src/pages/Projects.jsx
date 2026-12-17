@@ -18,11 +18,72 @@ import {
   AuroraBackdrop,
   PortfolioBrowserCard,
   Reveal,
-  TiltCard,
+  SiteScrollViewport,
 } from '../components/MotionPrimitives';
 import { PROJECTS } from '../data/siteData';
 
 const CATEGORIES = ['All', 'School Websites', 'Business Websites', 'Education Portals'];
+
+const FULLPAGE_PROJECT_IDS = new Set([
+  'srlmic-school-website',
+  'tallysre-business-web',
+  'elitecode-academy-portal',
+  'brightstar-academy-site',
+  'vidyainfocom-portfolio',
+  'ncbe-institute-website',
+  'rciup-coaching-website',
+]);
+
+const LIVE_WEBSITE_FEED = [
+  {
+    number: '02',
+    id: 'live-dg-infotech',
+    domain: 'dginfotechindia.com',
+    liveUrl: 'https://dginfotechindia.com/',
+    category: 'Business Websites',
+    image: '/images/project-dg-infotech.jpg',
+    liveTitle: 'Website Design, ERP Software & Digital Marketing — DG Infotech',
+    liveDesc:
+      'DG Infotech offers website design in Saharanpur, school ERP software, digital marketing, and smart board solutions to grow your business online.',
+    highlights: ['Web Design', 'ERP Software', 'Digital Marketing', 'School ERP Software'],
+  },
+  {
+    number: '03',
+    id: 'live-aonecarbazar',
+    domain: 'aonecarbazar.com',
+    liveUrl: 'https://aonecarbazar.com/',
+    category: 'Business Websites',
+    image: '/images/project-aonecarbazar.jpg',
+    liveTitle: 'A One Car Bazaar | Premium Pre-Owned Vehicles',
+    liveDesc:
+      'Your trusted destination for premium pre-owned Indian budget and luxury cars. Find deals on SUVs, Hatchbacks, and Sedans with EMI options.',
+    highlights: ['SUVs, Hatchbacks & Sedans', 'EMI Calculator', 'Verified Vehicles'],
+  },
+  {
+    number: '04',
+    id: 'live-futurebyte',
+    domain: 'futurebyteinstitute.com',
+    liveUrl: 'https://futurebyteinstitute.com/',
+    category: 'Education Portals',
+    image: '/images/project-futurebyte.jpg',
+    liveTitle: 'Future Byte Institute | Computer Institute in Saharanpur',
+    liveDesc:
+      'Offers DCA, ADCA, CCC, Tally, and digital marketing courses with practical real-project training and books & digital library resources.',
+    highlights: ['Computer Courses', 'Books & Digital Library', 'Real Project Training'],
+  },
+  {
+    number: '06',
+    id: 'live-institute-portal',
+    domain: 'computerinstitute.erptechpro.in',
+    liveUrl: 'https://computerinstitute.erptechpro.in/',
+    category: 'Education Portals',
+    image: '/images/project-institute-portal.jpg',
+    liveTitle: 'Multi-Login Computer Institute Portal (NCBE)',
+    liveDesc:
+      'Trusted computer institute portal offering certified courses including Course on Computer Concepts, Diploma in IT, and Graphic Designing.',
+    highlights: ['1000+ Students', '300+ Courses', '30+ Centres', 'Multi-Role Login'],
+  },
+];
 
 export default function Projects({ onOpenQuote }) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -54,7 +115,11 @@ export default function Projects({ onOpenQuote }) {
   });
 
   const spotlightProject = filter === 'All' && !q ? filtered[0] : null;
-  const gridProjects = spotlightProject ? filtered.slice(1) : filtered;
+  const rawGridProjects = spotlightProject ? filtered.slice(1) : filtered;
+  const gridProjects =
+    filter === 'All' && !q
+      ? rawGridProjects.filter((p) => FULLPAGE_PROJECT_IDS.has(p.id))
+      : rawGridProjects;
 
   return (
     <>
@@ -93,11 +158,7 @@ export default function Projects({ onOpenQuote }) {
           {/* Featured Spotlight Banner */}
           {spotlightProject && (
             <Reveal>
-              <TiltCard
-                dark
-                tiltStrength={3}
-                className="card-shine rounded-[2rem] bg-mesh-emerald text-white p-6 sm:p-9 lg:p-10 relative overflow-hidden shadow-xl border border-emerald-400/20"
-              >
+              <div className="rounded-[2rem] bg-mesh-emerald text-white p-6 sm:p-9 lg:p-10 relative overflow-hidden shadow-xl border border-emerald-400/20">
                 <div className="absolute inset-0 bg-grid-emerald-dark opacity-40 pointer-events-none" />
                 <AuroraBackdrop dark />
                 <div className="relative grid lg:grid-cols-12 gap-8 items-center">
@@ -107,7 +168,7 @@ export default function Projects({ onOpenQuote }) {
                         #{spotlightProject.number || '01'} • Featured Launch
                       </span>
                       <span className="px-3 py-1 rounded-full glass-dark text-emerald-200 text-xs font-semibold">
-                        {spotlightProject.category} • {spotlightProject.year}
+                        {spotlightProject.category}
                       </span>
                     </div>
 
@@ -154,30 +215,21 @@ export default function Projects({ onOpenQuote }) {
                   </div>
 
                   <div className="lg:col-span-6">
-                    <div className="rounded-2xl glass-dark p-3 group/spot animate-seal-float">
+                    <div className="rounded-2xl glass-dark p-3">
                       {spotlightProject.image ? (
-                        <a
-                          href={spotlightProject.liveUrl || '#'}
-                          target={spotlightProject.liveUrl ? '_blank' : undefined}
-                          rel={spotlightProject.liveUrl ? 'noreferrer' : undefined}
-                          className="pf-fullpage-track pf-fullpage-track--lg block rounded-xl border border-white/10"
-                        >
-                          <img
-                            src={spotlightProject.image}
-                            alt={spotlightProject.title}
-                            className="pf-fullpage-img"
-                          />
-                          <span className="pointer-events-none absolute right-3 bottom-3 px-3 py-1 rounded-full bg-[#142029]/85 text-white text-[11px] font-semibold">
-                            Hover to scroll full page
-                          </span>
-                        </a>
+                        <SiteScrollViewport
+                          project={spotlightProject}
+                          large
+                          showCategoryBadge={false}
+                          className="rounded-xl border border-white/10"
+                        />
                       ) : (
                         <ProjectMockup type={spotlightProject.mockupType} />
                       )}
                     </div>
                   </div>
                 </div>
-              </TiltCard>
+              </div>
             </Reveal>
           )}
 
@@ -231,6 +283,8 @@ export default function Projects({ onOpenQuote }) {
           )}
         </div>
       </section>
+
+
 
       {/* Case Study Modal */}
       <AnimatePresence>

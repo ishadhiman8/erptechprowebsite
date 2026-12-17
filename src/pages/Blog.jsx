@@ -10,7 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import SEO from '../components/SEO';
-import { AuroraBackdrop, BlogAnimatedVisual, TiltCard } from '../components/MotionPrimitives';
+import { AuroraBackdrop, TiltCard } from '../components/MotionPrimitives';
 import { BLOG_POSTS, SERVICES } from '../data/siteData';
 
 const BLOG_CATEGORIES = ['All', ...SERVICES.map((svc) => svc.title)];
@@ -72,8 +72,18 @@ export default function Blog({ onOpenQuote }) {
                 >
                   <TiltCard className="group card-shine h-full rounded-3xl bg-[#F8FCF9] border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/6">
                     <div>
-                      {/* Content-Matched Animated Cover Illustration */}
-                      <BlogAnimatedVisual post={post} />
+                      {/* Content-Matched Real Studio Photography */}
+                      <div className="relative aspect-video overflow-hidden bg-[#142029]">
+                        <img
+                          src={post.image}
+                          alt={post.title}
+                          className="animate-hero-pan w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#142029]/65 via-transparent to-transparent" />
+                        <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-emerald-600/95 backdrop-blur-sm text-white text-[11px] font-bold shadow-sm">
+                          {post.category}
+                        </span>
+                      </div>
 
                       <div className="p-6 pb-0">
                         <h2 className="text-lg sm:text-xl font-bold text-[#142029] group-hover:text-emerald-700 transition-colors leading-snug">

@@ -1289,17 +1289,23 @@ export function BlogAnimatedVisual({ post }) {
   );
 }
 
-export function PortfolioBrowserCard({
+export function SiteScrollViewport({
   project,
-  footerLinkTo,
-  onDetailsClick,
-  showIndexChip = false,
-  indexNumber,
-  showExtendedBody = false,
-  fallbackMockup = null,
+  large = false,
+  showCategoryBadge = true,
+  className = '',
 }) {
   const previewRef = useRef(null);
+  const imgRef = useRef(null);
   const [cursor, setCursor] = useState({ x: 0, y: 0, active: false });
+  const [isTall, setIsTall] = useState(true);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setIsTall(img.naturalHeight > img.naturalWidth);
+    }
+  }, [project.image]);
 
   const handlePreviewMouseMove = (e) => {
     const el = previewRef.current;
@@ -1323,7 +1329,77 @@ export function PortfolioBrowserCard({
     : {};
 
   return (
-    <TiltCard className="group card-shine h-full rounded-3xl bg-white border border-emerald-100/90 p-3.5 shadow-[0_10px_32px_-12px_rgba(20,32,41,0.08)] hover:border-emerald-300 hover:shadow-[0_22px_48px_-14px_rgba(89,147,24,0.22)] flex flex-col justify-between transition-all duration-400">
+    <PreviewWrapper
+      {...previewWrapperProps}
+      ref={previewRef}
+      onMouseEnter={handlePreviewMouseMove}
+      onMouseMove={handlePreviewMouseMove}
+      onMouseLeave={() => setCursor((prev) => ({ ...prev, active: false }))}
+      className={`pf-fullpage-track ${large ? 'pf-fullpage-track--lg' : ''} block cursor-pointer ${className}`}
+    >
+      <img
+        ref={imgRef}
+        src={project.image}
+        alt={project.title}
+        onLoad={(e) => {
+          const { naturalWidth, naturalHeight } = e.currentTarget;
+          setIsTall(naturalHeight > naturalWidth);
+        }}
+        className={isTall ? 'pf-fullpage-img' : 'pf-wide-img'}
+      />
+
+      {/* Subtle bottom scrim */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#142029]/25 to-transparent" />
+
+      {/* Category Badge Bottom-Left */}
+      {showCategoryBadge && (
+        <span className="pointer-events-none absolute left-3 bottom-3 z-10 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-emerald-700 border border-emerald-200/80 text-[10px] font-extrabold uppercase tracking-wider shadow-md">
+          {project.category}
+        </span>
+      )}
+
+      {/* Idle Prompt Pill Bottom-Right */}
+      <span
+        className={`pointer-events-none absolute right-3 bottom-3 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#142029]/85 backdrop-blur-md text-white text-[11px] font-semibold shadow-md transition-opacity duration-200 ${
+          cursor.active ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <MousePointer2 className="w-3 h-3 text-emerald-400" />
+        {isTall ? 'Hover to scroll' : 'Click to visit'}
+      </span>
+
+      {/* Cursor-Following Circular Visit Overlay */}
+      {project.liveUrl && (
+        <span
+          aria-hidden="true"
+          style={{
+            transform: `translate3d(${cursor.x - 42}px, ${cursor.y - 42}px, 0) scale(${
+              cursor.active ? 1 : 0.45
+            })`,
+            transition: 'opacity 0.2s ease, transform 0.08s linear',
+          }}
+          className={`pointer-events-none absolute top-0 left-0 z-20 w-[84px] h-[84px] rounded-full bg-gradient-to-br from-[#8CC63F] to-[#599318] text-white font-display font-extrabold text-sm shadow-[0_14px_34px_rgba(89,147,24,0.45)] ring-4 ring-white/30 flex items-center justify-center ${
+            cursor.active ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          Visit
+        </span>
+      )}
+    </PreviewWrapper>
+  );
+}
+
+export function PortfolioBrowserCard({
+  project,
+  footerLinkTo,
+  onDetailsClick,
+  showIndexChip = false,
+  indexNumber,
+  showExtendedBody = false,
+  fallbackMockup = null,
+}) {
+  return (
+    <div className="group h-full rounded-3xl bg-white border border-emerald-100/90 p-3.5 shadow-[0_10px_32px_-12px_rgba(20,32,41,0.08)] hover:border-emerald-300 hover:shadow-[0_18px_40px_-14px_rgba(89,147,24,0.18)] flex flex-col justify-between transition-colors duration-300">
       <div>
         {/* Inset Rounded Browser Window */}
         <div className="rounded-2xl overflow-hidden border border-slate-200/80 bg-[#F8FAF9]">
@@ -1360,52 +1436,7 @@ export function PortfolioBrowserCard({
           </div>
 
           {project.image ? (
-            <PreviewWrapper
-              {...previewWrapperProps}
-              ref={previewRef}
-              onMouseEnter={handlePreviewMouseMove}
-              onMouseMove={handlePreviewMouseMove}
-              onMouseLeave={() => setCursor((prev) => ({ ...prev, active: false }))}
-              className="pf-fullpage-track block cursor-pointer"
-            >
-              <img src={project.image} alt={project.title} className="pf-fullpage-img" />
-
-              {/* Subtle bottom scrim */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#142029]/25 to-transparent" />
-
-              {/* Category Badge Bottom-Left */}
-              <span className="pointer-events-none absolute left-3 bottom-3 z-10 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-emerald-700 border border-emerald-200/80 text-[10px] font-extrabold uppercase tracking-wider shadow-md">
-                {project.category}
-              </span>
-
-              {/* Idle Prompt Pill Bottom-Right */}
-              <span
-                className={`pointer-events-none absolute right-3 bottom-3 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#142029]/85 backdrop-blur-md text-white text-[11px] font-semibold shadow-md transition-opacity duration-200 ${
-                  cursor.active ? 'opacity-0' : 'opacity-100'
-                }`}
-              >
-                <MousePointer2 className="w-3 h-3 text-emerald-400" />
-                Hover to scroll
-              </span>
-
-              {/* Cursor-Following Circular Visit Overlay */}
-              {project.liveUrl && (
-                <span
-                  aria-hidden="true"
-                  style={{
-                    transform: `translate3d(${cursor.x - 42}px, ${cursor.y - 42}px, 0) scale(${
-                      cursor.active ? 1 : 0.45
-                    })`,
-                    transition: 'opacity 0.2s ease, transform 0.08s linear',
-                  }}
-                  className={`pointer-events-none absolute top-0 left-0 z-20 w-[84px] h-[84px] rounded-full bg-gradient-to-br from-[#8CC63F] to-[#599318] text-white font-display font-extrabold text-sm shadow-[0_14px_34px_rgba(89,147,24,0.45)] ring-4 ring-white/30 flex items-center justify-center ${
-                    cursor.active ? 'opacity-100' : 'opacity-0'
-                  }`}
-                >
-                  Visit
-                </span>
-              )}
-            </PreviewWrapper>
+            <SiteScrollViewport project={project} />
           ) : (
             <div className="p-4">{fallbackMockup}</div>
           )}
@@ -1459,7 +1490,7 @@ export function PortfolioBrowserCard({
           </button>
         )}
       </div>
-    </TiltCard>
+    </div>
   );
 }
 
@@ -1470,10 +1501,23 @@ const ALL_MARQUEE_TECHS = Array.from(
   ]).keys()
 );
 
-const MARQUEE_ROW_ONE = ALL_MARQUEE_TECHS.slice(0, Math.ceil(ALL_MARQUEE_TECHS.length / 2));
-const MARQUEE_ROW_TWO = ALL_MARQUEE_TECHS.slice(Math.ceil(ALL_MARQUEE_TECHS.length / 2));
+export function TechMarqueeStrip({
+  dark = false,
+  techs,
+  subtitle = 'tools & frameworks we master',
+}) {
+  const sourceTechs = Array.isArray(techs) && techs.length > 0 ? techs : ALL_MARQUEE_TECHS;
+  const splitAt = Math.ceil(sourceTechs.length / 2);
+  const rowOne = sourceTechs.slice(0, splitAt);
+  const rowTwo = sourceTechs.length > 1 ? sourceTechs.slice(splitAt) : sourceTechs;
 
-export function TechMarqueeStrip({ dark = false }) {
+  const repeatToFill = (items) => {
+    const repeats = items.length <= 2 ? 4 : items.length <= 5 ? 3 : 2;
+    return Array.from({ length: repeats }, () => items).flat();
+  };
+
+  const rows = [repeatToFill(rowOne), repeatToFill(rowTwo)];
+
   return (
     <section
       className={`py-12 lg:py-16 relative overflow-hidden ${
@@ -1522,15 +1566,15 @@ export function TechMarqueeStrip({ dark = false }) {
                     : 'bg-emerald-100 text-emerald-800'
                 }`}
               >
-                {ALL_MARQUEE_TECHS.length}+
+                {sourceTechs.length}+
               </span>
-              tools &amp; frameworks we master
+              {subtitle}
             </p>
           </Reveal>
 
           <div className="lg:col-span-8 relative overflow-hidden py-2 [-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
             <div className="space-y-4">
-              {[MARQUEE_ROW_ONE, MARQUEE_ROW_TWO].map((row, rowIdx) => (
+              {rows.map((rowItems, rowIdx) => (
                 <div
                   key={rowIdx}
                   className={`${
@@ -1539,9 +1583,9 @@ export function TechMarqueeStrip({ dark = false }) {
                 >
                   {[0, 1].map((dup) => (
                     <div key={dup} className="flex items-center gap-3.5 pr-3.5">
-                      {row.map((tech) => (
+                      {rowItems.map((tech, itemIdx) => (
                         <div
-                          key={`r${rowIdx}-${dup}-${tech}`}
+                          key={`r${rowIdx}-${dup}-${itemIdx}-${tech}`}
                           className={`inline-flex items-center gap-2.5 rounded-full transition-all whitespace-nowrap ${
                             dark
                               ? 'pl-2 pr-4 py-2 bg-white/6 border border-emerald-400/20 backdrop-blur-md hover:border-emerald-400/50 text-white'
