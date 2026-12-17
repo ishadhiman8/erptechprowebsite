@@ -237,33 +237,7 @@ export default function Process({ onOpenQuote }) {
             </p>
           </div>
 
-          {/* Interactive 4-Service Workflow Filter Tabs */}
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            {SERVICE_WORKFLOWS.map((wf) => {
-              const active = selectedService === wf.id;
-              return (
-                <button
-                  key={wf.id}
-                  type="button"
-                  onClick={() => setSelectedService(wf.id)}
-                  className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                    active
-                      ? 'text-white'
-                      : 'bg-white text-[#294639] border border-emerald-200/80 hover:border-emerald-400'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="process-tab-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-emerald-600 shadow-md shadow-emerald-600/20"
-                    />
-                  )}
-                  <span className="relative z-10">{wf.label}</span>
-                </button>
-              );
-            })}
-          </div>
+
         </div>
       </section>
 
@@ -296,35 +270,35 @@ export default function Process({ onOpenQuote }) {
                         <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white font-display font-extrabold text-xl flex items-center justify-center shrink-0 group-hover:-rotate-6 group-hover:scale-105 transition-transform duration-300">
                           {phase.step}
                         </div>
-                      <div>
-                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                          {activeWorkflow.id === 'all' ? 'Phase' : activeWorkflow.label} {phase.step}
-                        </span>
-                        <h2 className="text-xl sm:text-2xl font-extrabold text-[#142029]">
-                          {phase.title}
-                        </h2>
+                        <div>
+                          <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                            {activeWorkflow.id === 'all' ? 'Phase' : activeWorkflow.label} {phase.step}
+                          </span>
+                          <h2 className="text-xl sm:text-2xl font-extrabold text-[#142029]">
+                            {phase.title}
+                          </h2>
+                        </div>
                       </div>
+                      <span className="self-start md:self-auto px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                        {phase.duration}
+                      </span>
                     </div>
-                    <span className="self-start md:self-auto px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-                      {phase.duration}
-                    </span>
-                  </div>
 
-                  <p className="text-sm sm:text-base text-[#426053] leading-relaxed">
-                    {phase.summary}
-                  </p>
+                    <p className="text-sm sm:text-base text-[#426053] leading-relaxed">
+                      {phase.summary}
+                    </p>
 
-                  <div className="mt-5 grid sm:grid-cols-3 gap-3">
-                    {phase.deliverables.map((item) => (
-                      <div
-                        key={item}
-                        className="rounded-xl bg-white border border-emerald-100 px-3.5 py-2.5 flex items-center gap-2 text-xs font-semibold text-[#1b3a2d]"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                        {item}
-                      </div>
-                    ))}
-                  </div>
+                    <div className="mt-5 grid sm:grid-cols-3 gap-3">
+                      {phase.deliverables.map((item) => (
+                        <div
+                          key={item}
+                          className="rounded-xl bg-white border border-emerald-100 px-3.5 py-2.5 flex items-center gap-2 text-xs font-semibold text-[#1b3a2d]"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                          {item}
+                        </div>
+                      ))}
+                    </div>
                   </TiltCard>
                 </motion.div>
               ))}

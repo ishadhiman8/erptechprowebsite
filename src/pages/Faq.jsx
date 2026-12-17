@@ -52,17 +52,6 @@ export default function Faq({ onOpenQuote }) {
             </p>
           </div>
 
-          <div className="mt-7 relative max-w-md">
-            <Search className="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search answers (Website Design, Software, SEO, Apps)..."
-              aria-label="Search frequently asked questions"
-              className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/95 border border-emerald-200/80 text-xs sm:text-sm text-[#142029] placeholder:text-[#557365]/75 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs"
-            />
-          </div>
         </div>
       </section>
 
@@ -96,8 +85,8 @@ export default function Faq({ onOpenQuote }) {
                     viewport={{ once: true, amount: 0.1 }}
                     transition={{ duration: 0.4, delay: Math.min(idx * 0.04, 0.25), ease: [0.22, 1, 0.36, 1] }}
                     className={`card-shine rounded-2xl border transition-all ${isOpen
-                        ? 'border-emerald-400 bg-[#F7FCF9] shadow-sm'
-                        : 'border-emerald-100 bg-white hover:border-emerald-300 hover:shadow-md'
+                      ? 'border-emerald-400 bg-[#F7FCF9] shadow-sm'
+                      : 'border-emerald-100 bg-white hover:border-emerald-300 hover:shadow-md'
                       }`}
                   >
                     <button

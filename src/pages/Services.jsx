@@ -83,21 +83,7 @@ export default function Services({ onOpenQuote }) {
 
 
 
-            {/* Quick Service Section Switcher */}
-            <div className="mt-7 flex flex-wrap gap-2.5">
-              {SERVICES.map((svc, i) => (
-                <a
-                  key={svc.id}
-                  href={`#${svc.id}`}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-emerald-200/80 hover:border-emerald-500 hover:bg-emerald-50 text-xs sm:text-sm font-bold text-[#142029] hover:text-emerald-800 shadow-xs transition-all"
-                >
-                  <span className="text-[11px] font-mono font-extrabold text-emerald-600">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span>{svc.title}</span>
-                </a>
-              ))}
-            </div>
+
           </div>
 
 

@@ -50,33 +50,7 @@ export default function Blog({ onOpenQuote }) {
             </p>
           </div>
 
-          {/* Interactive Category Filter Pills */}
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            {BLOG_CATEGORIES.map((cat) => {
-              const active = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                    active
-                      ? 'text-white'
-                      : 'bg-white text-[#294639] border border-emerald-200/80 hover:border-emerald-400'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="blog-cat-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-emerald-600 shadow-md shadow-emerald-600/20"
-                    />
-                  )}
-                  <span className="relative z-10">{cat}</span>
-                </button>
-              );
-            })}
-          </div>
+
         </div>
       </section>
 
@@ -97,34 +71,34 @@ export default function Blog({ onOpenQuote }) {
                   className="h-full"
                 >
                   <TiltCard className="group card-shine h-full rounded-3xl bg-[#F8FCF9] border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/6">
-                  <div>
-                    {/* Content-Matched Animated Cover Illustration */}
-                    <BlogAnimatedVisual post={post} />
+                    <div>
+                      {/* Content-Matched Animated Cover Illustration */}
+                      <BlogAnimatedVisual post={post} />
 
-                    <div className="p-6 pb-0">
-                      <h2 className="text-lg sm:text-xl font-bold text-[#142029] group-hover:text-emerald-700 transition-colors leading-snug">
-                        {post.title}
-                      </h2>
-                      <p className="mt-2.5 text-sm text-[#426053] leading-relaxed">
-                        {post.excerpt}
-                      </p>
+                      <div className="p-6 pb-0">
+                        <h2 className="text-lg sm:text-xl font-bold text-[#142029] group-hover:text-emerald-700 transition-colors leading-snug">
+                          {post.title}
+                        </h2>
+                        <p className="mt-2.5 text-sm text-[#426053] leading-relaxed">
+                          {post.excerpt}
+                        </p>
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="p-6 pt-4 mt-4 border-t border-emerald-100 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#142029] truncate">{post.author}</p>
-                      <p className="text-[11px] text-[#557365] truncate">{post.authorRole}</p>
+                    <div className="p-6 pt-4 mt-4 border-t border-emerald-100 flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-[#142029] truncate">{post.author}</p>
+                        <p className="text-[11px] text-[#557365] truncate">{post.authorRole}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPost(post)}
+                        className="btn-shine inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#142029] hover:bg-emerald-600 text-white text-xs font-bold transition-colors shrink-0 cursor-pointer"
+                      >
+                        Read More
+                        <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPost(post)}
-                      className="btn-shine inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#142029] hover:bg-emerald-600 text-white text-xs font-bold transition-colors shrink-0 cursor-pointer"
-                    >
-                      Read More
-                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </button>
-                  </div>
                   </TiltCard>
                 </motion.article>
               ))}

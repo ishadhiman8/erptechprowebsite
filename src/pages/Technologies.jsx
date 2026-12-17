@@ -79,47 +79,8 @@ export default function Technologies({ onOpenQuote }) {
             </p>
           </div>
 
-          {/* Interactive 4-Service Technology Filter Pills */}
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            <button
-              type="button"
-              onClick={() => setSelectedCat('all')}
-              className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                selectedCat === 'all' ? 'text-[#142029]' : 'glass-dark text-emerald-100 hover:bg-white/15'
-              }`}
-            >
-              {selectedCat === 'all' && (
-                <motion.span
-                  layoutId="tech-cat-pill"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  className="absolute inset-0 rounded-xl bg-emerald-400 shadow-md shadow-emerald-400/20"
-                />
-              )}
-              <span className="relative z-10">All 4 Services</span>
-            </button>
-            {TECH_STACKS.map((cat) => {
-              const active = selectedCat === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedCat(cat.id)}
-                  className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                    active ? 'text-[#142029]' : 'glass-dark text-emerald-100 hover:bg-white/15'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="tech-cat-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-xl bg-emerald-400 shadow-md shadow-emerald-400/20"
-                    />
-                  )}
-                  <span className="relative z-10">{cat.label}</span>
-                </button>
-              );
-            })}
-          </div>
+
+
         </div>
       </section>
 

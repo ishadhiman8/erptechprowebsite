@@ -414,31 +414,7 @@ export default function Home({ onOpenQuote }) {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {['All', 'School Websites', 'Business Websites', 'Education Portals'].map((cat) => {
-                const active = projectFilter === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setProjectFilter(cat)}
-                    className={`relative px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${active
-                        ? 'text-white'
-                        : 'bg-[#F6FBF8] text-[#294639] border border-emerald-100 hover:border-emerald-300'
-                      }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="home-proj-filter"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-xl bg-emerald-600 shadow-sm -z-0"
-                      />
-                    )}
-                    <span className="relative z-10">{cat}</span>
-                  </button>
-                );
-              })}
-            </div>
+
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
@@ -660,8 +636,8 @@ export default function Home({ onOpenQuote }) {
                       });
                     }}
                     className={`group relative overflow-hidden rounded-3xl bg-white p-6 sm:p-7 cursor-pointer transition-all duration-400 ${isActive
-                        ? 'border border-emerald-300 shadow-[0_20px_48px_-14px_rgba(89,147,24,0.20)]'
-                        : 'border border-emerald-100/90 shadow-sm opacity-90 hover:opacity-100 hover:border-emerald-200 hover:shadow-md'
+                      ? 'border border-emerald-300 shadow-[0_20px_48px_-14px_rgba(89,147,24,0.20)]'
+                      : 'border border-emerald-100/90 shadow-sm opacity-90 hover:opacity-100 hover:border-emerald-200 hover:shadow-md'
                       }`}
                   >
                     {/* Left Green Gradient Highlight Bar */}
@@ -675,8 +651,8 @@ export default function Home({ onOpenQuote }) {
                       {/* Tilted Icon Tile */}
                       <div
                         className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-500 ${isActive
-                            ? 'bg-gradient-to-br from-[#8CC63F] to-[#599318] text-white shadow-lg shadow-emerald-600/25 -rotate-6 scale-105'
-                            : 'bg-[#F3FAEB] text-[#599318] border border-emerald-200/70 group-hover:-rotate-3'
+                          ? 'bg-gradient-to-br from-[#8CC63F] to-[#599318] text-white shadow-lg shadow-emerald-600/25 -rotate-6 scale-105'
+                          : 'bg-[#F3FAEB] text-[#599318] border border-emerald-200/70 group-hover:-rotate-3'
                           }`}
                       >
                         <StepIcon className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -704,8 +680,8 @@ export default function Home({ onOpenQuote }) {
                             <span
                               key={d}
                               className={`inline-flex items-center gap-1 px-2 py-1 xl:px-2.5 rounded-full text-[10.5px] xl:text-xs font-semibold whitespace-nowrap transition-colors duration-300 ${isActive
-                                  ? 'bg-[#E7F6D5] text-[#375B14] border border-emerald-300/70'
-                                  : 'bg-[#F5FBEE] text-[#447313] border border-emerald-200/60'
+                                ? 'bg-[#E7F6D5] text-[#375B14] border border-emerald-300/70'
+                                : 'bg-[#F5FBEE] text-[#447313] border border-emerald-200/60'
                                 }`}
                             >
                               <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
@@ -812,8 +788,8 @@ export default function Home({ onOpenQuote }) {
                       aria-label={`Show review by ${item.author}`}
                       title={`${item.author} — ${item.role}`}
                       className={`relative w-11 h-11 -ml-2.5 first:ml-0 rounded-full border-2 border-[#F6FBF8] bg-gradient-to-br from-emerald-600 to-emerald-800 text-white font-bold text-xs flex items-center justify-center transition-all duration-300 cursor-pointer ${isActive
-                          ? 'z-10 opacity-100 -translate-y-1.5 ring-2 ring-emerald-500 shadow-lg shadow-emerald-600/25 scale-105'
-                          : 'opacity-65 hover:opacity-100 hover:-translate-y-0.5'
+                        ? 'z-10 opacity-100 -translate-y-1.5 ring-2 ring-emerald-500 shadow-lg shadow-emerald-600/25 scale-105'
+                        : 'opacity-65 hover:opacity-100 hover:-translate-y-0.5'
                         }`}
                     >
                       {initials}

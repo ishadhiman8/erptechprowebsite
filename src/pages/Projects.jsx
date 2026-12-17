@@ -83,58 +83,7 @@ export default function Projects({ onOpenQuote }) {
             </p>
           </div>
 
-          {/* Search & Category Filter Bar with Spring Active Pill */}
-          <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((cat) => {
-                const count =
-                  cat === 'All'
-                    ? PROJECTS.length
-                    : PROJECTS.filter((p) => p.category === cat).length;
-                const active = filter === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setFilter(cat)}
-                    className={`relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                      active
-                        ? 'text-white'
-                        : 'bg-white text-[#294639] border border-emerald-200/80 hover:border-emerald-400'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="projects-cat-pill"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-xl bg-emerald-600 shadow-md shadow-emerald-600/20"
-                      />
-                    )}
-                    <span className="relative z-10">{cat}</span>
-                    <span
-                      className={`relative z-10 px-1.5 py-0.5 rounded-md text-[10px] font-mono ${
-                        active ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700'
-                      }`}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
 
-            <div className="relative w-full lg:w-80">
-              <Search className="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by domain, school, or tech..."
-                aria-label="Search portfolio projects"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/95 border border-emerald-200/80 text-xs sm:text-sm text-[#142029] placeholder:text-[#557365]/75 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
-              />
-            </div>
-          </div>
         </div>
       </section>
 
@@ -152,82 +101,82 @@ export default function Projects({ onOpenQuote }) {
                 <div className="absolute inset-0 bg-grid-emerald-dark opacity-40 pointer-events-none" />
                 <AuroraBackdrop dark />
                 <div className="relative grid lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-6 space-y-4">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="px-3 py-1 rounded-full bg-emerald-400 text-[#142029] text-xs font-extrabold uppercase tracking-wider">
-                      #{spotlightProject.number || '01'} • Featured Launch
-                    </span>
-                    <span className="px-3 py-1 rounded-full glass-dark text-emerald-200 text-xs font-semibold">
-                      {spotlightProject.category} • {spotlightProject.year}
-                    </span>
-                  </div>
-
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
-                    {spotlightProject.title}
-                  </h2>
-                  <p className="text-sm sm:text-base text-emerald-100/80 leading-relaxed">
-                    {spotlightProject.summary}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {spotlightProject.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="px-3 py-1 rounded-lg glass-dark text-xs font-mono font-semibold text-emerald-200"
-                      >
-                        {t}
+                  <div className="lg:col-span-6 space-y-4">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="px-3 py-1 rounded-full bg-emerald-400 text-[#142029] text-xs font-extrabold uppercase tracking-wider">
+                        #{spotlightProject.number || '01'} • Featured Launch
                       </span>
-                    ))}
-                  </div>
+                      <span className="px-3 py-1 rounded-full glass-dark text-emerald-200 text-xs font-semibold">
+                        {spotlightProject.category} • {spotlightProject.year}
+                      </span>
+                    </div>
 
-                  <div className="pt-3 flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(spotlightProject)}
-                      className="btn-shine inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#142029] font-extrabold text-xs sm:text-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                    >
-                      Inspect Case Study
-                      <ArrowUpRight className="w-4 h-4" />
-                    </button>
-                    {spotlightProject.liveUrl && (
-                      <a
-                        href={spotlightProject.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-shine inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-dark hover:bg-white/15 text-white font-bold text-xs sm:text-sm transition-all duration-200 hover:-translate-y-0.5"
-                      >
-                        <Globe className="w-4 h-4 text-emerald-300" />
-                        {spotlightProject.client}
-                        <ExternalLink className="w-3.5 h-3.5 text-emerald-300" />
-                      </a>
-                    )}
-                  </div>
-                </div>
+                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
+                      {spotlightProject.title}
+                    </h2>
+                    <p className="text-sm sm:text-base text-emerald-100/80 leading-relaxed">
+                      {spotlightProject.summary}
+                    </p>
 
-                <div className="lg:col-span-6">
-                  <div className="rounded-2xl glass-dark p-3 group/spot animate-seal-float">
-                    {spotlightProject.image ? (
-                      <a
-                        href={spotlightProject.liveUrl || '#'}
-                        target={spotlightProject.liveUrl ? '_blank' : undefined}
-                        rel={spotlightProject.liveUrl ? 'noreferrer' : undefined}
-                        className="pf-fullpage-track pf-fullpage-track--lg block rounded-xl border border-white/10"
-                      >
-                        <img
-                          src={spotlightProject.image}
-                          alt={spotlightProject.title}
-                          className="pf-fullpage-img"
-                        />
-                        <span className="pointer-events-none absolute right-3 bottom-3 px-3 py-1 rounded-full bg-[#142029]/85 text-white text-[11px] font-semibold">
-                          Hover to scroll full page
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {spotlightProject.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="px-3 py-1 rounded-lg glass-dark text-xs font-mono font-semibold text-emerald-200"
+                        >
+                          {t}
                         </span>
-                      </a>
-                    ) : (
-                      <ProjectMockup type={spotlightProject.mockupType} />
-                    )}
+                      ))}
+                    </div>
+
+                    <div className="pt-3 flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(spotlightProject)}
+                        className="btn-shine inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#142029] font-extrabold text-xs sm:text-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                      >
+                        Inspect Case Study
+                        <ArrowUpRight className="w-4 h-4" />
+                      </button>
+                      {spotlightProject.liveUrl && (
+                        <a
+                          href={spotlightProject.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-shine inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-dark hover:bg-white/15 text-white font-bold text-xs sm:text-sm transition-all duration-200 hover:-translate-y-0.5"
+                        >
+                          <Globe className="w-4 h-4 text-emerald-300" />
+                          {spotlightProject.client}
+                          <ExternalLink className="w-3.5 h-3.5 text-emerald-300" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-6">
+                    <div className="rounded-2xl glass-dark p-3 group/spot animate-seal-float">
+                      {spotlightProject.image ? (
+                        <a
+                          href={spotlightProject.liveUrl || '#'}
+                          target={spotlightProject.liveUrl ? '_blank' : undefined}
+                          rel={spotlightProject.liveUrl ? 'noreferrer' : undefined}
+                          className="pf-fullpage-track pf-fullpage-track--lg block rounded-xl border border-white/10"
+                        >
+                          <img
+                            src={spotlightProject.image}
+                            alt={spotlightProject.title}
+                            className="pf-fullpage-img"
+                          />
+                          <span className="pointer-events-none absolute right-3 bottom-3 px-3 py-1 rounded-full bg-[#142029]/85 text-white text-[11px] font-semibold">
+                            Hover to scroll full page
+                          </span>
+                        </a>
+                      ) : (
+                        <ProjectMockup type={spotlightProject.mockupType} />
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
               </TiltCard>
             </Reveal>
           )}
