@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import { AuroraBackdrop, BlogAnimatedVisual, TiltCard } from '../components/MotionPrimitives';
 import { BLOG_POSTS, SERVICES } from '../data/siteData';
 
 const BLOG_CATEGORIES = ['All', ...SERVICES.map((svc) => svc.title)];
@@ -32,6 +33,7 @@ export default function Blog({ onOpenQuote }) {
       {/* Hero Header */}
       <section className="pt-24 pb-10 lg:pt-28 lg:pb-12 bg-mesh-light relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-emerald pointer-events-none" />
+        <AuroraBackdrop />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-full">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest mb-5 bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -48,7 +50,33 @@ export default function Blog({ onOpenQuote }) {
             </p>
           </div>
 
-
+          {/* Interactive Category Filter Pills */}
+          <div className="mt-8 flex flex-wrap gap-2.5">
+            {BLOG_CATEGORIES.map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                    active
+                      ? 'text-white'
+                      : 'bg-white text-[#294639] border border-emerald-200/80 hover:border-emerald-400'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="blog-cat-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-emerald-600 shadow-md shadow-emerald-600/20"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -57,31 +85,21 @@ export default function Blog({ onOpenQuote }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
             <AnimatePresence mode="popLayout">
-              {filteredPosts.map((post) => (
+              {filteredPosts.map((post, idx) => (
                 <motion.article
                   layout
                   key={post.id}
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 22, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.08 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.3 }}
-                  className="group rounded-3xl bg-[#F8FCF9] border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/6 transition-all"
+                  transition={{ duration: 0.45, delay: (idx % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full"
                 >
+                  <TiltCard className="group card-shine h-full rounded-3xl bg-[#F8FCF9] border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/6">
                   <div>
-                    {/* Content-Matched Cover Image */}
-                    <div className="relative aspect-video overflow-hidden bg-[#142029]">
-                      <img
-                        src={post.image}
-                        alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#142029]/75 via-[#142029]/15 to-transparent" />
-                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                        <span className="px-3 py-1 rounded-full bg-emerald-600/95 backdrop-blur-sm text-white text-[11px] font-bold shadow-sm">
-                          {post.category}
-                        </span>
-                      </div>
-                    </div>
+                    {/* Content-Matched Animated Cover Illustration */}
+                    <BlogAnimatedVisual post={post} />
 
                     <div className="p-6 pb-0">
                       <h2 className="text-lg sm:text-xl font-bold text-[#142029] group-hover:text-emerald-700 transition-colors leading-snug">
@@ -101,12 +119,13 @@ export default function Blog({ onOpenQuote }) {
                     <button
                       type="button"
                       onClick={() => setSelectedPost(post)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#142029] hover:bg-emerald-600 text-white text-xs font-bold transition-colors shrink-0 cursor-pointer"
+                      className="btn-shine inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#142029] hover:bg-emerald-600 text-white text-xs font-bold transition-colors shrink-0 cursor-pointer"
                     >
                       Read More
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </button>
                   </div>
+                  </TiltCard>
                 </motion.article>
               ))}
             </AnimatePresence>

@@ -81,6 +81,7 @@ export const SERVICES = [
   {
     id: 'website-design',
     title: 'Website Design',
+    image: '/images/service-web-design.jpg',
     shortDesc:
       'Custom, mobile-responsive, and visually striking websites built with fast loading speeds, intuitive UI/UX, and conversion-focused layouts.',
     fullDesc:
@@ -100,6 +101,7 @@ export const SERVICES = [
   {
     id: 'software-development',
     title: 'Software Development',
+    image: '/images/service-software-dev.jpg',
     shortDesc:
       'Custom software engineering building scalable business platforms, enterprise systems, cloud databases, and workflow automation.',
     fullDesc:
@@ -119,6 +121,7 @@ export const SERVICES = [
   {
     id: 'website-seo',
     title: 'Website SEO',
+    image: '/images/service-website-seo.jpg',
     shortDesc:
       'Data-driven search engine optimization designed to rank on Google Page 1, grow organic traffic, and generate high-intent leads.',
     fullDesc:
@@ -138,6 +141,7 @@ export const SERVICES = [
   {
     id: 'application-development',
     title: 'Application Development',
+    image: '/images/service-app-dev.jpg',
     shortDesc:
       'Custom web application engineering and Android & iOS mobile apps built for fast performance, secure cloud APIs, and smooth UX.',
     fullDesc:
@@ -623,60 +627,72 @@ export const TEAM_MEMBERS = [
   {
     name: 'Mr. Mohit Rathor',
     role: 'CEO & Founder',
+    image: '/images/team/mohit.png',
+    imageClass: 'w-full h-full object-cover object-[50%_49%] scale-[1.85] origin-[50%_46%]',
     bio: 'Leads ERP Tech Pro’s vision, client strategy, and digital transformation across software, web, and mobile solutions.',
     initials: 'MR',
   },
   {
     name: 'Mr. Mayank Sharma',
     role: 'Co-Founder & Manager',
+    image: '/images/team/mayank.png',
     bio: 'Oversees business operations, client partnerships, and project delivery across Roorkee and Saharanpur.',
     initials: 'MS',
   },
   {
     name: 'Mr. Dinesh Singh Negi',
     role: 'Senior Developer',
+    image: '/images/team/dinesh.png',
     bio: 'Leads custom software development, application architecture, and database security.',
     initials: 'DN',
   },
   {
     name: 'Mr. Sumit Saini',
     role: 'Project Manager',
+    image: '/images/team/sumit.png',
     bio: 'Coordinates sprint milestones, client onboarding, training schedules, and timely project delivery.',
     initials: 'SS',
   },
   {
     name: 'Miss Parul Bharteja',
     role: 'SEO & Growth Specialist',
+    image: '/images/team/parul.png',
     bio: 'Drives technical Website SEO, Google ranking strategies, and organic lead generation.',
     initials: 'PB',
   },
   {
     name: 'Miss Akanksha',
     role: 'Client Solutions Manager',
+    image: '/images/team/akanksha.png',
+    imageClass: 'w-full h-full object-cover object-[50%_18%] scale-[1.15]',
     bio: 'Guides businesses, schools, and institutes in choosing the right Website Design, Software, SEO, or App roadmap.',
     initials: 'AK',
   },
   {
     name: 'Mr. Love Saini',
     role: 'Web Developer',
+    image: '/images/team/love.png',
     bio: 'Specializes in responsive Website Design, institutional portals, and conversion-focused frontend interfaces.',
     initials: 'LS',
   },
   {
     name: 'Mr. Rudra',
     role: 'Backend & App Developer',
+    image: '/images/team/rudra.png',
     bio: 'Engineers secure server APIs, custom software backends, and mobile application integrations.',
     initials: 'RD',
   },
   {
     name: 'Mr. Sandeep Kumar',
     role: 'Client Executive',
+    image: '/images/team/sandeep.png',
     bio: 'Supports client consultations, live software demos, and regional onboarding.',
     initials: 'SK',
   },
   {
     name: 'Mr. Abhishek',
     role: 'UI & Media Designer',
+    image: '/images/team/abhishek.png',
     bio: 'Crafts clean visual assets, UI graphics, and brand creatives for modern websites and apps.',
     initials: 'AB',
   },

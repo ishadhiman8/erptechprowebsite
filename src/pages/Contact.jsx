@@ -12,7 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import SEO from '../components/SEO';
-import { Reveal } from '../components/MotionPrimitives';
+import { AuroraBackdrop, MagneticButton, Reveal, TiltCard } from '../components/MotionPrimitives';
 import { COMPANY, SERVICES } from '../data/siteData';
 
 const OFFICE_MAPS = [
@@ -81,6 +81,7 @@ export default function Contact() {
       {/* 1. Hero Header */}
       <section className="pt-24 pb-10 lg:pt-28 lg:pb-12 bg-mesh-light relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-emerald pointer-events-none" />
+        <AuroraBackdrop />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-full">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest mb-5 bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -104,7 +105,7 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:items-stretch">
           {/* Left Column: Project Brief Form */}
           <div className="lg:col-span-7 flex">
-            <Reveal className="w-full h-full rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <Reveal dir="left" className="w-full h-full rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
               {submitted ? (
                 <div className="my-auto py-14 text-center">
                   <div className="w-16 h-16 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-600/20">
@@ -287,13 +288,15 @@ export default function Contact() {
                       Keep my project details 100% confidential
                     </label>
 
-                    <button
-                      type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all cursor-pointer shrink-0"
-                    >
-                      Send Message
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                    <MagneticButton>
+                      <button
+                        type="submit"
+                        className="btn-shine inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all cursor-pointer shrink-0"
+                      >
+                        Send Message
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </MagneticButton>
                   </div>
                 </form>
               )}
@@ -302,7 +305,8 @@ export default function Contact() {
 
           {/* Right Column: Direct Channels + Office Addresses */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <Reveal delay={0.08} className="rounded-3xl bg-mesh-emerald text-white p-6 sm:p-7">
+            <Reveal dir="right" delay={0.08}>
+              <TiltCard dark tiltStrength={3} className="card-shine rounded-3xl bg-mesh-emerald text-white p-6 sm:p-7">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-300">
                 <Clock className="w-4 h-4" />
                 Fast Response Guarantee
@@ -355,11 +359,13 @@ export default function Contact() {
                   </div>
                 </div>
               </div>
+              </TiltCard>
             </Reveal>
 
             <Reveal
+              dir="right"
               delay={0.14}
-              className="flex-1 rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-6 sm:p-7 flex flex-col justify-between"
+              className="card-shine flex-1 rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-6 sm:p-7 flex flex-col justify-between hover:border-emerald-300 transition-colors"
             >
               <div>
                 <h3 className="text-lg font-extrabold text-[#142029] flex items-center gap-2 mb-4">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mail, MapPin, Phone, Globe2 } from 'lucide-react';
 import { COMPANY, SERVICES } from '../data/siteData';
+import { LogoEmblem, MagneticButton } from './MotionPrimitives';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -29,12 +30,8 @@ export default function Footer({ onOpenQuote }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-10 border-b border-white/10">
           {/* Part 1: ERP Tech Pro Brand & Logo */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-3.5">
-              <img
-                src="/logo.png"
-                alt="ERP Tech Pro Logo"
-                className="w-14 h-14 rounded-full object-cover ring-2 ring-emerald-400/60 shadow-lg shadow-emerald-500/20 bg-[#243442] shrink-0"
-              />
+            <Link to="/" className="inline-flex items-center gap-4 group">
+              <LogoEmblem size="md" alt="ERP Tech Pro Logo" />
               <div>
                 <span className="font-display font-extrabold text-xl tracking-tight text-white">
                   ERP Tech <span className="text-emerald-400">Pro</span>
@@ -51,14 +48,16 @@ export default function Footer({ onOpenQuote }) {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-3">
-              <button
-                type="button"
-                onClick={() => onOpenQuote()}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#142029] font-bold text-xs transition-colors cursor-pointer"
-              >
-                Start a Project
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              <MagneticButton>
+                <button
+                  type="button"
+                  onClick={() => onOpenQuote()}
+                  className="btn-shine inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#142029] font-bold text-xs transition-colors cursor-pointer"
+                >
+                  Start a Project
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </MagneticButton>
               <a
                 href={`mailto:${COMPANY.email}`}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-dark text-xs font-semibold text-emerald-100 hover:text-white transition-colors"
@@ -79,7 +78,7 @@ export default function Footer({ onOpenQuote }) {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="text-sm text-emerald-100/80 hover:text-emerald-300 transition-colors whitespace-nowrap"
+                    className="inline-block text-sm text-emerald-100/80 hover:text-emerald-300 hover:translate-x-1 transition-all whitespace-nowrap"
                   >
                     {item.label}
                   </Link>
@@ -97,8 +96,8 @@ export default function Footer({ onOpenQuote }) {
               {SERVICES.map((svc) => (
                 <li key={svc.id}>
                   <Link
-                    to={`/services#${svc.id}`}
-                    className="text-sm text-emerald-100/80 hover:text-emerald-300 transition-colors whitespace-nowrap"
+                    to={`/services/${svc.id}`}
+                    className="inline-block text-sm text-emerald-100/80 hover:text-emerald-300 hover:translate-x-1 transition-all whitespace-nowrap"
                   >
                     {svc.title}
                   </Link>
@@ -108,7 +107,7 @@ export default function Footer({ onOpenQuote }) {
                 <li key={cap.label}>
                   <Link
                     to={cap.to}
-                    className="text-sm text-emerald-100/80 hover:text-emerald-300 transition-colors whitespace-nowrap"
+                    className="inline-block text-sm text-emerald-100/80 hover:text-emerald-300 hover:translate-x-1 transition-all whitespace-nowrap"
                   >
                     {cap.label}
                   </Link>

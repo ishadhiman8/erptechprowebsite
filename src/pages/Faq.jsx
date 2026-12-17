@@ -10,7 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import SEO from '../components/SEO';
-import { Reveal } from '../components/MotionPrimitives';
+import { AuroraBackdrop, MagneticButton, Reveal } from '../components/MotionPrimitives';
 import { FAQS } from '../data/siteData';
 
 export default function Faq({ onOpenQuote }) {
@@ -35,6 +35,7 @@ export default function Faq({ onOpenQuote }) {
       {/* Hero */}
       <section className="pt-24 pb-10 lg:pt-28 lg:pb-12 bg-mesh-light relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-emerald pointer-events-none" />
+        <AuroraBackdrop />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-full">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest mb-5 bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -51,7 +52,17 @@ export default function Faq({ onOpenQuote }) {
             </p>
           </div>
 
-
+          <div className="mt-7 relative max-w-md">
+            <Search className="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search answers (Website Design, Software, SEO, Apps)..."
+              aria-label="Search frequently asked questions"
+              className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/95 border border-emerald-200/80 text-xs sm:text-sm text-[#142029] placeholder:text-[#557365]/75 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs"
+            />
+          </div>
         </div>
       </section>
 
@@ -78,11 +89,15 @@ export default function Faq({ onOpenQuote }) {
               {filteredFaqs.map((faq, idx) => {
                 const isOpen = openIndex === idx;
                 return (
-                  <div
+                  <motion.div
                     key={faq.question}
-                    className={`rounded-2xl border transition-all ${isOpen
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{ duration: 0.4, delay: Math.min(idx * 0.04, 0.25), ease: [0.22, 1, 0.36, 1] }}
+                    className={`card-shine rounded-2xl border transition-all ${isOpen
                         ? 'border-emerald-400 bg-[#F7FCF9] shadow-sm'
-                        : 'border-emerald-100 bg-white hover:border-emerald-200'
+                        : 'border-emerald-100 bg-white hover:border-emerald-300 hover:shadow-md'
                       }`}
                   >
                     <button
@@ -117,13 +132,49 @@ export default function Faq({ onOpenQuote }) {
                         </motion.div>
                       )}
                     </AnimatePresence>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
           )}
 
-
+          {/* Still Have Questions CTA */}
+          <Reveal className="mt-12 rounded-3xl bg-mesh-emerald text-white p-7 sm:p-9 relative overflow-hidden shadow-xl">
+            <AuroraBackdrop dark />
+            <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0">
+                  <MessageCircleQuestion className="w-6 h-6" />
+                </div>
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-extrabold">
+                    Still have questions about your project?
+                  </h2>
+                  <p className="mt-1 text-sm text-emerald-100/80">
+                    Connect with our Roorkee &amp; Saharanpur team for a free consultation.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <MagneticButton>
+                  <button
+                    type="button"
+                    onClick={() => onOpenQuote()}
+                    className="btn-shine inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-[#142029] font-bold text-xs sm:text-sm cursor-pointer"
+                  >
+                    Get a Free Quote
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </MagneticButton>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-dark hover:bg-white/15 text-white font-bold text-xs sm:text-sm transition-colors"
+                >
+                  Contact Us
+                </Link>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

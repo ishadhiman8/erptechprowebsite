@@ -4,10 +4,13 @@ import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import QuoteModal from './components/QuoteModal';
+import { FloatingWhatsApp, ScrollProgressBar } from './components/MotionPrimitives';
+import { COMPANY } from './data/siteData';
 import Home from './pages/Home';
 
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Technologies = lazy(() => import('./pages/Technologies'));
 const Process = lazy(() => import('./pages/Process'));
@@ -41,6 +44,7 @@ function PageLoader() {
 }
 
 function AppShell() {
+  const { pathname } = useLocation();
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [preselectedService, setPreselectedService] = useState('');
 
@@ -51,27 +55,33 @@ function AppShell() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#142029]">
+      <ScrollProgressBar />
       <ScrollToTop />
       <Navbar onOpenQuote={handleOpenQuote} />
 
       <main className="flex-1">
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
-            <Route path="/" element={<Home onOpenQuote={handleOpenQuote} />} />
-            <Route path="/about" element={<About onOpenQuote={handleOpenQuote} />} />
-            <Route path="/services" element={<Services onOpenQuote={handleOpenQuote} />} />
-            <Route path="/projects" element={<Projects onOpenQuote={handleOpenQuote} />} />
-            <Route path="/technologies" element={<Technologies onOpenQuote={handleOpenQuote} />} />
-            <Route path="/process" element={<Process onOpenQuote={handleOpenQuote} />} />
-            <Route path="/blog" element={<Blog onOpenQuote={handleOpenQuote} />} />
-            <Route path="/faq" element={<Faq onOpenQuote={handleOpenQuote} />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
+        <div key={pathname} className="page-enter">
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route path="/" element={<Home onOpenQuote={handleOpenQuote} />} />
+              <Route path="/about" element={<About onOpenQuote={handleOpenQuote} />} />
+              <Route path="/services" element={<Services onOpenQuote={handleOpenQuote} />} />
+              <Route path="/services/:serviceId" element={<ServiceDetail onOpenQuote={handleOpenQuote} />} />
+              <Route path="/projects" element={<Projects onOpenQuote={handleOpenQuote} />} />
+              <Route path="/technologies" element={<Technologies onOpenQuote={handleOpenQuote} />} />
+              <Route path="/process" element={<Process onOpenQuote={handleOpenQuote} />} />
+              <Route path="/blog" element={<Blog onOpenQuote={handleOpenQuote} />} />
+              <Route path="/faq" element={<Faq onOpenQuote={handleOpenQuote} />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </div>
       </main>
 
       <Footer onOpenQuote={handleOpenQuote} />
+
+      <FloatingWhatsApp href={COMPANY.whatsapp} />
 
       <QuoteModal
         key={preselectedService || 'default'}

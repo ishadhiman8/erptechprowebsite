@@ -10,7 +10,15 @@ import {
   Sparkles,
 } from 'lucide-react';
 import SEO from '../components/SEO';
-import { Reveal, SectionHeader, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
+import {
+  AuroraBackdrop,
+  MagneticButton,
+  Reveal,
+  SectionHeader,
+  StaggerGrid,
+  StaggerItem,
+  TiltCard,
+} from '../components/MotionPrimitives';
 import { PROCESS_STEPS } from '../data/siteData';
 
 const SERVICE_WORKFLOWS = [
@@ -212,6 +220,7 @@ export default function Process({ onOpenQuote }) {
       {/* Hero */}
       <section className="pt-24 pb-10 lg:pt-28 lg:pb-12 bg-mesh-light relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-emerald pointer-events-none" />
+        <AuroraBackdrop />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-full">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest mb-5 bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -228,7 +237,33 @@ export default function Process({ onOpenQuote }) {
             </p>
           </div>
 
-
+          {/* Interactive 4-Service Workflow Filter Tabs */}
+          <div className="mt-8 flex flex-wrap gap-2.5">
+            {SERVICE_WORKFLOWS.map((wf) => {
+              const active = selectedService === wf.id;
+              return (
+                <button
+                  key={wf.id}
+                  type="button"
+                  onClick={() => setSelectedService(wf.id)}
+                  className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                    active
+                      ? 'text-white'
+                      : 'bg-white text-[#294639] border border-emerald-200/80 hover:border-emerald-400'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="process-tab-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-emerald-600 shadow-md shadow-emerald-600/20"
+                    />
+                  )}
+                  <span className="relative z-10">{wf.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -242,18 +277,25 @@ export default function Process({ onOpenQuote }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25 }}
-              className="space-y-6"
+              className="relative space-y-6 before:hidden sm:before:block before:absolute before:left-[3.25rem] before:top-10 before:bottom-10 before:w-0.5 before:bg-gradient-to-b before:from-emerald-500 before:via-emerald-300 before:to-emerald-500/20"
             >
-              {activeWorkflow.steps.map((phase) => (
-                <div
+              {activeWorkflow.steps.map((phase, idx) => (
+                <motion.div
                   key={`${activeWorkflow.id}-${phase.step}`}
-                  className="rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-6 sm:p-8 hover:border-emerald-300 hover:shadow-lg transition-all"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-emerald-100">
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white font-display font-extrabold text-xl flex items-center justify-center shrink-0">
-                        {phase.step}
-                      </div>
+                  <TiltCard
+                    tiltStrength={3}
+                    className="group card-shine rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-6 sm:p-8 hover:border-emerald-300 hover:shadow-lg"
+                  >
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-emerald-100">
+                      <div className="flex items-center gap-4">
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white font-display font-extrabold text-xl flex items-center justify-center shrink-0 group-hover:-rotate-6 group-hover:scale-105 transition-transform duration-300">
+                          {phase.step}
+                        </div>
                       <div>
                         <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                           {activeWorkflow.id === 'all' ? 'Phase' : activeWorkflow.label} {phase.step}
@@ -283,7 +325,8 @@ export default function Process({ onOpenQuote }) {
                       </div>
                     ))}
                   </div>
-                </div>
+                  </TiltCard>
+                </motion.div>
               ))}
             </motion.div>
           </AnimatePresence>
@@ -303,30 +346,32 @@ export default function Process({ onOpenQuote }) {
           <StaggerGrid className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {RITUALS.map((r) => (
               <StaggerItem key={r.title}>
-                <div className="h-full rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+                <TiltCard className="group card-shine h-full rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm hover:border-emerald-300 hover:shadow-lg">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4 group-hover:bg-emerald-600 group-hover:text-white group-hover:-rotate-6 group-hover:scale-110 transition-all duration-300">
                     <r.icon className="w-6 h-6" />
                   </div>
                   <h3 className="text-lg font-bold text-[#142029]">{r.title}</h3>
                   <p className="mt-2 text-sm text-[#426053] leading-relaxed">{r.desc}</p>
-                </div>
+                </TiltCard>
               </StaggerItem>
             ))}
           </StaggerGrid>
 
           <Reveal className="mt-14 text-center">
-            <button
-              type="button"
-              onClick={() =>
-                onOpenQuote(
-                  activeWorkflow.id === 'all' ? 'Website Design' : activeWorkflow.label
-                )
-              }
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 cursor-pointer"
-            >
-              Start Your {activeWorkflow.id === 'all' ? 'Project' : activeWorkflow.label} Journey
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <MagneticButton>
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenQuote(
+                    activeWorkflow.id === 'all' ? 'Website Design' : activeWorkflow.label
+                  )
+                }
+                className="btn-shine inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
+              >
+                Start Your {activeWorkflow.id === 'all' ? 'Project' : activeWorkflow.label} Journey
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </MagneticButton>
           </Reveal>
         </div>
       </section>
