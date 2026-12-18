@@ -1,13 +1,17 @@
+import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   ChevronRight,
   Code2,
   MessageCircle,
+  Minus,
   PenTool,
   Phone,
+  Plus,
   RefreshCw,
   Rocket,
   Search,
@@ -27,7 +31,15 @@ import {
   TechMarqueeStrip,
   TiltCard,
 } from '../components/MotionPrimitives';
-import { COMPANY, PROCESS_STEPS, PROJECTS, SERVICES, TECH_STACKS } from '../data/siteData';
+import {
+  COMPANY,
+  PROCESS_STEPS,
+  PROJECTS,
+  SERVICES,
+  SUB_SERVICE_GROUPS,
+  SUB_SERVICES,
+  TECH_STACKS,
+} from '../data/siteData';
 
 const STEP_ICONS = [Search, PenTool, Code2, Zap, Rocket, RefreshCw];
 
@@ -48,25 +60,39 @@ const EXTRA_SERVICE_TECHS = {
 
 export default function ServiceDetail({ onOpenQuote }) {
   const { serviceId } = useParams();
-  const serviceIndex = SERVICES.findIndex((s) => s.id === serviceId);
-  const service = serviceIndex >= 0 ? SERVICES[serviceIndex] : null;
+  const coreService = SERVICES.find((s) => s.id === serviceId);
+  const subService = SUB_SERVICES.find((s) => s.id === serviceId);
+  const service = coreService || subService || null;
+
+  const defaultGroup = subService
+    ? subService.group
+    : SUB_SERVICE_GROUPS.find((g) => g.parentServiceId === serviceId)?.id || 'website-designing';
+  const [accordionState, setAccordionState] = useState({ serviceId, group: defaultGroup });
+  const openGroup = accordionState.serviceId === serviceId ? accordionState.group : defaultGroup;
+  const setOpenGroup = (group) => setAccordionState({ serviceId, group });
 
   if (!service) {
     return <Navigate to="/services" replace />;
   }
 
-  const stackGroup = TECH_STACKS.find((g) => g.id === service.id);
+  const stackKey = subService ? subService.parentServiceId : service.id;
+  const stackGroup = TECH_STACKS.find((g) => g.id === stackKey);
   const serviceTechs = Array.from(
     new Set([
-      ...(stackGroup ? stackGroup.items.map((item) => item.name) : []),
       ...service.tech.map((t) => (t === 'React' ? 'React.js' : t)),
-      ...(EXTRA_SERVICE_TECHS[service.id] || []),
+      ...(stackGroup ? stackGroup.items.map((item) => item.name) : []),
+      ...(EXTRA_SERVICE_TECHS[stackKey] || []),
     ])
   );
 
+  const parentCoreService = subService
+    ? SERVICES.find((s) => s.id === subService.parentServiceId)
+    : null;
+  const matchKeyword = (parentCoreService || service).title.toLowerCase();
+
   const fullPageProjects = PROJECTS.filter((p) => FULLPAGE_PROJECT_IDS.has(p.id));
   const matchingFullPage = fullPageProjects.filter((p) =>
-    p.tech.some((t) => t.toLowerCase().includes(service.title.toLowerCase()))
+    p.tech.some((t) => t.toLowerCase().includes(matchKeyword))
   );
   const deliveredProjects =
     matchingFullPage.length >= 3
@@ -76,6 +102,12 @@ export default function ServiceDetail({ onOpenQuote }) {
           ...fullPageProjects.filter((p) => !matchingFullPage.some((m) => m.id === p.id)),
         ].slice(0, 3);
 
+  const coreChildSubServices = coreService
+    ? SUB_SERVICES.filter((s) => s.parentServiceId === coreService.id)
+    : [];
+  const siblingSubServices = subService
+    ? SUB_SERVICES.filter((s) => s.group === subService.group && s.id !== subService.id).slice(0, 3)
+    : [];
   const otherServices = SERVICES.filter((s) => s.id !== service.id);
 
   return (
@@ -91,25 +123,36 @@ export default function ServiceDetail({ onOpenQuote }) {
           <Reveal dir="left" className="max-w-3xl">
             <nav
               aria-label="Breadcrumb"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#557365] mb-4"
+              className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#557365] mb-4"
             >
               <Link to="/" className="hover:text-emerald-700 transition-colors">
                 Home
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-emerald-500" />
+              <ChevronRight className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
               <Link to="/services" className="hover:text-emerald-700 transition-colors">
                 Services
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-emerald-500" />
+              {subService && (
+                <>
+                  <ChevronRight className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                  <Link
+                    to={`/services#${subService.group}`}
+                    className="hover:text-emerald-700 transition-colors"
+                  >
+                    {subService.groupTitle}
+                  </Link>
+                </>
+              )}
+              <ChevronRight className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
               <span className="text-emerald-700 font-bold">{service.title}</span>
             </nav>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-[#142029] leading-[1.1] tracking-tight">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-display text-[#142029] leading-[1.1] tracking-tight">
               {service.title}{' '}
               <span className="text-gradient-emerald">Solutions</span>
             </h1>
 
-            <p className="mt-4 text-base sm:text-lg text-[#426053] leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base lg:text-lg text-[#426053] leading-relaxed">
               {service.shortDesc}
             </p>
           </Reveal>
@@ -121,7 +164,7 @@ export default function ServiceDetail({ onOpenQuote }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Main Content (lg:col-span-8) */}
-            <div className="lg:col-span-8 space-y-8">
+            <div className="lg:col-span-8 min-w-0 space-y-8">
               {/* Large Rounded Hero Image */}
               <Reveal dir="up">
                 <div className="group relative rounded-3xl overflow-hidden border border-emerald-200/80 bg-[#142029] shadow-xl shadow-emerald-950/10">
@@ -227,34 +270,87 @@ export default function ServiceDetail({ onOpenQuote }) {
             </div>
 
             {/* Right Sticky Sidebar (lg:col-span-4) */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-              {/* All Services Navigation Box */}
-              <div className="rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-5 shadow-sm">
-                <h3 className="text-sm font-extrabold text-[#142029] mb-3.5 px-1">
-                  All Services
+            <aside className="lg:col-span-4 min-w-0 lg:sticky lg:top-28 space-y-6">
+              {/* Unified Expandable Services & Sub-Pages Tree */}
+              <div className="rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-5 shadow-sm space-y-2.5">
+                <h3 className="text-sm font-extrabold text-[#142029] px-1">
+                  Services &amp; Sub-Pages
                 </h3>
-                <div className="space-y-2">
-                  {SERVICES.map((svc) => {
-                    const isCurrent = svc.id === service.id;
-                    return (
-                      <Link
-                        key={svc.id}
-                        to={`/services/${svc.id}`}
-                        className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all ${
-                          isCurrent
-                            ? 'bg-gradient-to-r from-[#8CC63F] to-[#599318] text-white shadow-md shadow-emerald-600/20'
-                            : 'bg-white border border-emerald-100 text-[#142029] hover:border-emerald-300 hover:text-emerald-700'
+                {SERVICES.map((svc) => {
+                  const group = SUB_SERVICE_GROUPS.find((g) => g.parentServiceId === svc.id);
+                  const groupId = group ? group.id : svc.id;
+                  const childItems = SUB_SERVICES.filter((s) => s.parentServiceId === svc.id);
+                  const isCurrentCore = svc.id === service.id;
+                  const isExpanded = openGroup === groupId;
+
+                  return (
+                    <div
+                      key={svc.id}
+                      className="rounded-2xl border border-emerald-100 bg-white overflow-hidden"
+                    >
+                      <div
+                        className={`flex items-center justify-between gap-2 px-3.5 py-2.5 transition-colors ${
+                          isCurrentCore
+                            ? 'bg-gradient-to-r from-[#8CC63F] to-[#599318] text-white'
+                            : 'hover:bg-emerald-50/60 text-[#142029]'
                         }`}
                       >
-                        <ServiceIcon
-                          name={svc.icon}
-                          className={`w-4 h-4 shrink-0 ${isCurrent ? 'text-white' : 'text-emerald-600'}`}
-                        />
-                        <span className="truncate">{svc.title}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
+                        <Link
+                          to={`/services/${svc.id}`}
+                          className="flex items-center gap-2.5 min-w-0 flex-1 text-xs sm:text-sm font-extrabold"
+                        >
+                          <ServiceIcon
+                            name={svc.icon}
+                            className={`w-4 h-4 shrink-0 ${
+                              isCurrentCore ? 'text-white' : 'text-emerald-600'
+                            }`}
+                          />
+                          <span className="truncate">{svc.title}</span>
+                        </Link>
+                        {childItems.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setOpenGroup(isExpanded ? '' : groupId)}
+                            aria-label={`Toggle ${svc.title} sub-services`}
+                            className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border cursor-pointer transition-colors ${
+                              isCurrentCore
+                                ? 'bg-white/20 border-white/35 text-white hover:bg-white/30'
+                                : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'
+                            }`}
+                          >
+                            {isExpanded ? (
+                              <Minus className="w-3.5 h-3.5" />
+                            ) : (
+                              <Plus className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                        )}
+                      </div>
+
+                      {isExpanded && childItems.length > 0 && (
+                        <div className="px-2.5 pb-2.5 pt-2 space-y-1 border-t border-emerald-100 bg-[#F8FCF9]/60">
+                          {childItems.map((item) => {
+                            const active = item.id === service.id;
+                            return (
+                              <Link
+                                key={item.id}
+                                to={`/services/${item.id}`}
+                                className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
+                                  active
+                                    ? 'bg-gradient-to-r from-[#8CC63F] to-[#599318] text-white shadow-xs'
+                                    : 'text-[#426053] hover:bg-white hover:text-emerald-700'
+                                }`}
+                              >
+                                <span className="truncate">{item.title}</span>
+                                <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-70" />
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
 
               {/* Dark Consultation CTA Card */}
@@ -293,6 +389,56 @@ export default function ServiceDetail({ onOpenQuote }) {
               </div>
             </aside>
           </div>
+          {/* Included Sub-Services on Parent Core Service Pages */}
+          {coreChildSubServices.length > 0 && (
+            <div className="mt-12 pt-10 border-t border-emerald-100">
+              <SectionHeader
+                eyebrow="Specialized Sub-Pages"
+                title={`${service.title}`}
+                highlight="Sub-Services"
+                description="Select any specialized service below to explore its dedicated page, included deliverables, and live portfolio."
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                {coreChildSubServices.map((child) => (
+                  <Link
+                    key={child.id}
+                    to={`/services/${child.id}`}
+                    className="group min-w-0 rounded-2xl bg-[#F8FCF9] border border-emerald-100 hover:bg-white hover:border-emerald-300 hover:shadow-md overflow-hidden flex flex-col transition-all"
+                  >
+                    {child.image && (
+                      <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-[#142029]">
+                        <img
+                          src={child.image}
+                          alt={child.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#142029]/60 via-transparent to-transparent" />
+                        <span className="pointer-events-none absolute left-3 bottom-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-[10px] font-extrabold text-[#142029] shadow-xs">
+                          <ServiceIcon name={child.icon} className="w-3 h-3 text-emerald-600 shrink-0" />
+                          {child.badge}
+                        </span>
+                      </div>
+                    )}
+                    <div className="p-4 flex-1 flex flex-col justify-between min-w-0">
+                      <div>
+                        <h3 className="text-sm font-extrabold text-[#142029] group-hover:text-emerald-700 truncate">
+                          {child.title}
+                        </h3>
+                        <p className="mt-1 text-xs text-[#426053] line-clamp-2 leading-relaxed">
+                          {child.shortDesc}
+                        </p>
+                      </div>
+                      <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                        Open Sub-Page
+                        <ArrowRight className="w-3 h-3" />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -317,6 +463,7 @@ export default function ServiceDetail({ onOpenQuote }) {
             {deliveredProjects.map((project, idx) => (
               <motion.div
                 key={project.id}
+                className="min-w-0"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.08 }}
@@ -338,13 +485,17 @@ export default function ServiceDetail({ onOpenQuote }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Explore More"
-            title="Other"
-            highlight="Services"
-            description="Complete digital capabilities across Website Design, Software Development, Website SEO, and Application Development."
+            title={subService ? `More in ${subService.groupTitle}` : 'Other'}
+            highlight={subService ? 'Sub-Services' : 'Services'}
+            description={
+              subService
+                ? `Explore related ${subService.groupTitle} capabilities or switch back to any core ERP Tech Pro service.`
+                : 'Complete digital capabilities across Website Design, Software Development, Website SEO, and Application Development.'
+            }
           />
 
-          <StaggerGrid className="grid md:grid-cols-3 gap-6">
-            {otherServices.map((other, idx) => (
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {(subService ? siblingSubServices : otherServices).map((other, idx) => (
               <StaggerItem key={other.id}>
                 <Link to={`/services/${other.id}`} className="block h-full">
                   <TiltCard className="group card-shine relative h-full min-h-[290px] rounded-3xl bg-white border border-emerald-100 p-6 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-emerald-950/20 hover:border-emerald-500/40">

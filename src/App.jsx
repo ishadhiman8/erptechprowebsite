@@ -59,7 +59,7 @@ function AppShell() {
       <ScrollToTop />
       <Navbar onOpenQuote={handleOpenQuote} />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         <div key={pathname} className="page-enter">
           <Suspense fallback={<PageLoader />}>
             <Routes>

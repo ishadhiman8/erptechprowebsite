@@ -1,8 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
+  Clock,
+  Layers,
   Sparkles,
   Users,
   Briefcase,
@@ -18,7 +21,7 @@ import {
   StaggerItem,
   TiltCard,
 } from '../components/MotionPrimitives';
-import { SERVICES } from '../data/siteData';
+import { SERVICES, SUB_SERVICE_GROUPS, SUB_SERVICES } from '../data/siteData';
 
 const ENGAGEMENT_MODELS = [
   {
@@ -43,10 +46,20 @@ const ENGAGEMENT_MODELS = [
 
 export default function Services({ onOpenQuote }) {
   const { hash } = useLocation();
+  const validGroupIds = SUB_SERVICE_GROUPS.map((g) => g.id);
+  const cleanHash = hash ? hash.replace('#', '') : '';
+  const hashGroup = validGroupIds.includes(cleanHash) ? cleanHash : null;
+  const [filterOverride, setFilterOverride] = useState({ hash, value: null });
+  const activeGroupFilter =
+    filterOverride.hash === hash && filterOverride.value
+      ? filterOverride.value
+      : hashGroup || 'all';
+  const setActiveGroupFilter = (val) => setFilterOverride({ hash, value: val });
 
   useEffect(() => {
     if (hash) {
-      const target = document.getElementById(hash.replace('#', ''));
+      const targetId = hash.replace('#', '');
+      const target = document.getElementById(targetId);
       if (target) {
         setTimeout(() => {
           target.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -54,6 +67,11 @@ export default function Services({ onOpenQuote }) {
       }
     }
   }, [hash]);
+
+  const visibleGroups =
+    activeGroupFilter === 'all'
+      ? SUB_SERVICE_GROUPS
+      : SUB_SERVICE_GROUPS.filter((g) => g.id === activeGroupFilter);
 
   return (
     <>
@@ -72,11 +90,11 @@ export default function Services({ onOpenQuote }) {
               <Sparkles className="w-3.5 h-3.5" />
               4 Core Services
             </span>
-            <h1 className="text-2xl sm:text-3xl lg:text-[2.25rem] xl:text-[2.65rem] lg:whitespace-nowrap font-extrabold text-[#142029] leading-[1.12]">
+            <h1 className="text-2xl sm:text-3xl lg:text-[2.25rem] xl:text-[2.65rem] xl:whitespace-nowrap font-extrabold text-[#142029] leading-[1.12]">
               Focused Digital Services for{' '}
               <span className="text-gradient-emerald">Institutions &amp; Businesses.</span>
             </h1>
-            <p className="mt-5 max-w-full text-base sm:text-lg lg:whitespace-nowrap text-[#426053] leading-relaxed">
+            <p className="mt-5 max-w-full text-base sm:text-lg xl:whitespace-nowrap text-[#426053] leading-relaxed">
               ERP Tech Pro specializes in Website Design, Software Development, Website SEO, and
               Application Development.
             </p>
@@ -92,7 +110,7 @@ export default function Services({ onOpenQuote }) {
       </section>
 
       {/* Detailed 4 Services */}
-      <section className="py-6 lg:py-10 bg-white">
+      <section className="py-6 lg:py-10 bg-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {SERVICES.map((service, index) => (
             <Reveal key={service.id} dir={index % 2 === 0 ? 'left' : 'right'}>
@@ -102,7 +120,7 @@ export default function Services({ onOpenQuote }) {
                 className="group card-shine scroll-mt-28 rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-6 sm:p-9 lg:p-10 hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/5"
               >
                 <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-                  <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+                  <div className="lg:col-span-6 min-w-0 flex flex-col justify-between gap-6">
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center gap-3">
                         <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8CC63F] to-[#599318] text-white flex items-center justify-center shadow-md shadow-emerald-600/20 group-hover:-rotate-6 group-hover:scale-110 transition-transform duration-300">
@@ -152,7 +170,7 @@ export default function Services({ onOpenQuote }) {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-6 flex flex-col justify-between gap-5">
+                  <div className="lg:col-span-6 min-w-0 flex flex-col justify-between gap-5">
                     {service.image && (
                       <Link
                         to={`/services/${service.id}`}
@@ -178,10 +196,33 @@ export default function Services({ onOpenQuote }) {
                       </Link>
                     )}
 
+                    {/* Included Sub-Pages Quick Links */}
+                    <div className="rounded-2xl bg-white border border-emerald-100 p-4">
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#557365]">
+                          Included Sub-Services
+                        </span>
+                        <span className="text-[11px] font-bold text-emerald-700">
+                          {SUB_SERVICES.filter((s) => s.parentServiceId === service.id).length} Sub-Pages
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {SUB_SERVICES.filter((s) => s.parentServiceId === service.id).map((sub) => (
+                          <Link
+                            key={sub.id}
+                            to={`/services/${sub.id}`}
+                            className="px-2.5 py-1 rounded-lg bg-[#F6FBF8] hover:bg-emerald-600 hover:text-white border border-emerald-200/70 text-[11px] font-semibold text-[#1b3a2d] transition-colors"
+                          >
+                            {sub.title}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+
                     {/* Single Primary Button Navigating Directly to This Service */}
                     <Link
                       to={`/services/${service.id}`}
-                      className="btn-shine w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-gradient-to-r from-[#8CC63F] via-[#72B325] to-[#599318] hover:shadow-xl hover:shadow-emerald-600/25 text-white text-sm font-extrabold transition-all hover:-translate-y-0.5 whitespace-nowrap"
+                      className="btn-shine w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-gradient-to-r from-[#8CC63F] via-[#72B325] to-[#599318] hover:shadow-xl hover:shadow-emerald-600/25 text-white text-sm font-extrabold text-center transition-all hover:-translate-y-0.5 sm:whitespace-nowrap"
                     >
                       Explore {service.title}
                       <ArrowRight className="w-4 h-4" />
@@ -191,6 +232,151 @@ export default function Services({ onOpenQuote }) {
               </TiltCard>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* Specialized Sub-Services Catalog Across All 4 Core Pillars */}
+      <section
+        id="specialized-services"
+        className="py-12 lg:py-16 bg-white border-t border-emerald-900/6 overflow-x-clip"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            eyebrow="Specialized Service Pages"
+            title="Web Designing, Development,"
+            highlight="SEO & App Sub-Services"
+            description={`Browse all ${SUB_SERVICES.length} specialized sub-services across Website Design, Software Development, Website SEO, and Application Development—each with its own dedicated sub-page.`}
+          />
+
+          {/* Responsive Category Filter Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10">
+            {[
+              { id: 'all', label: `All Sub-Services (${SUB_SERVICES.length})` },
+              ...SUB_SERVICE_GROUPS.map((g) => ({
+                id: g.id,
+                label: `${g.title} (${SUB_SERVICES.filter((s) => s.group === g.id).length})`,
+              })),
+            ].map((tab) => {
+              const active = activeGroupFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveGroupFilter(tab.id)}
+                  className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    active
+                      ? 'bg-gradient-to-r from-[#8CC63F] to-[#599318] text-white shadow-md shadow-emerald-600/20'
+                      : 'bg-[#F6FBF8] text-[#1d2b36] border border-emerald-200 hover:border-emerald-400 hover:text-emerald-800'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="space-y-12">
+            {visibleGroups.map((group) => {
+              const items = SUB_SERVICES.filter((s) => s.group === group.id);
+              return (
+                <div key={group.id} id={group.id} className="scroll-mt-28 space-y-6">
+                  <div className="rounded-2xl sm:rounded-3xl bg-[#F6FBF8] border border-emerald-100 p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="space-y-1.5 min-w-0">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-800 text-[11px] font-extrabold uppercase tracking-wider">
+                        <Layers className="w-3.5 h-3.5" />
+                        {group.badge}
+                      </span>
+                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#142029]">
+                        {group.title}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#426053] max-w-2xl leading-relaxed">
+                        {group.description}
+                      </p>
+                    </div>
+                    <Link
+                      to={`/services/${group.parentServiceId}`}
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 text-xs font-extrabold text-emerald-700 hover:text-emerald-900 shadow-xs transition-all shrink-0 self-start md:self-center"
+                    >
+                      Overview Page
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                    {items.map((sub, idx) => (
+                      <TiltCard
+                        key={sub.id}
+                        tiltStrength={3}
+                        className="group card-shine min-w-0 h-full rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-4 sm:p-5 hover:bg-white hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/5 flex flex-col justify-between transition-all duration-300"
+                      >
+                        <div>
+                          {sub.image && (
+                            <Link
+                              to={`/services/${sub.id}`}
+                              className="relative block h-44 sm:h-48 w-full rounded-2xl overflow-hidden border border-emerald-100 bg-[#142029] mb-4 group/img"
+                            >
+                              <img
+                                src={sub.image}
+                                alt={sub.title}
+                                loading="lazy"
+                                className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105"
+                              />
+                              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#142029]/65 via-transparent to-transparent" />
+                              <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-[10px] font-extrabold text-[#142029] shadow-sm">
+                                  <ServiceIcon name={sub.icon} className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                  {sub.badge}
+                                </span>
+                                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#142029]/80 text-emerald-300 border border-emerald-400/30 text-[10px] font-mono font-bold">
+                                  {String(idx + 1).padStart(2, '0')}
+                                </span>
+                              </div>
+                            </Link>
+                          )}
+
+                          <h3 className="text-lg font-extrabold text-[#142029] group-hover:text-emerald-700 transition-colors">
+                            <Link to={`/services/${sub.id}`} className="focus:outline-none">
+                              {sub.title}
+                            </Link>
+                          </h3>
+
+                          <p className="mt-2 text-xs sm:text-sm text-[#426053] leading-relaxed">
+                            {sub.shortDesc}
+                          </p>
+
+                          <ul className="mt-4 space-y-1.5 border-t border-emerald-100/80 pt-3.5">
+                            {sub.deliverables.slice(0, 2).map((item) => (
+                              <li
+                                key={item}
+                                className="flex items-start gap-2 text-xs text-[#1e3a2e]"
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                                <span className="line-clamp-1">{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="mt-5 pt-4 border-t border-emerald-100 flex items-center justify-between gap-3">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#557365]">
+                            <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            {sub.timeline}
+                          </span>
+                          <Link
+                            to={`/services/${sub.id}`}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition-all"
+                          >
+                            View Page
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
+                      </TiltCard>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 

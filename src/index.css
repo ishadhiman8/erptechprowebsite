@@ -31,6 +31,11 @@
     scroll-behavior: smooth;
     background-color: #ffffff;
     color: #142029;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {

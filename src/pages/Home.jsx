@@ -423,6 +423,7 @@ export default function Home({ onOpenQuote }) {
                 <motion.div
                   layout
                   key={project.id}
+                  className="min-w-0"
                   initial={{ opacity: 0, y: 20, scale: 0.98 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.08 }}
@@ -498,9 +499,9 @@ export default function Home({ onOpenQuote }) {
       </section>
 
       {/* 5.5 BUILT BY DEVELOPERS — LIVE CODE SHOWCASE */}
-      <section className="py-10 lg:py-16 bg-[#F6FBF8] border-b border-emerald-900/6">
+      <section className="py-10 lg:py-16 bg-[#F6FBF8] border-b border-emerald-900/6 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <Reveal dir="left" className="lg:col-span-5 space-y-5">
+          <Reveal dir="left" className="lg:col-span-5 min-w-0 space-y-5">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-200">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Built By In-House Engineers
@@ -514,11 +515,11 @@ export default function Home({ onOpenQuote }) {
               Development, Website SEO, and Application Development across our Roorkee &amp;
               Saharanpur offices.
             </p>
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               {SERVICES.map((svc) => (
                 <div
                   key={svc.id}
-                  className="rounded-xl bg-white border border-emerald-100 px-3.5 py-2.5 flex items-center gap-2 text-xs font-bold text-[#142029]"
+                  className="min-w-0 rounded-xl bg-white border border-emerald-100 px-3.5 py-2.5 flex items-center gap-2 text-xs font-bold text-[#142029]"
                 >
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span className="truncate">{svc.title}</span>
@@ -527,7 +528,7 @@ export default function Home({ onOpenQuote }) {
             </div>
           </Reveal>
 
-          <Reveal dir="right" delay={0.1} className="lg:col-span-7">
+          <Reveal dir="right" delay={0.1} className="lg:col-span-7 min-w-0">
             <LiveCodeShowcase />
           </Reveal>
         </div>

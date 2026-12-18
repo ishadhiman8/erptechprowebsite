@@ -339,6 +339,20 @@ export default function TechIcon({ name, className = 'w-10 h-10', dark = false }
     case 'Tally & Biometric':
       return <Fingerprint className={className} style={{ color: strokeMain }} />;
 
+    case 'WordPress':
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" fill="#21759B" />
+          <path
+            d="M7.2 8.5h2.2l2.1 6.2 1.7-4.7-.7-1.5h2.2l2 6.2 1.4-4.5c.2-.6 0-1.1-.4-1.7M5.5 12c0 2.7 1.6 5 4 6l-2.8-7.7A6.5 6.5 0 0 0 5.5 12z"
+            stroke="#FFFFFF"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
     default:
       return <CloudCog className={className} style={{ color: strokeMain }} />;
   }

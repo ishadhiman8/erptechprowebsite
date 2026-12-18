@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, ChevronDown, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowUpRight, ChevronDown, Minus, Plus, Sparkles } from 'lucide-react';
 import { LogoEmblem, MagneticButton, ServiceIcon } from './MotionPrimitives';
-import { SERVICES } from '../data/siteData';
+import { SERVICES, SUB_SERVICES } from '../data/siteData';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -21,6 +21,7 @@ export default function Navbar({ onOpenQuote }) {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpandedService, setMobileExpandedService] = useState('website-design');
   const [servicesOpen, setServicesOpen] = useState(false);
   const isServicesActive = pathname === '/services' || pathname.startsWith('/services/');
 
@@ -37,16 +38,16 @@ export default function Navbar({ onOpenQuote }) {
         : 'border-b border-emerald-100 py-3.5'
         }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 xl:gap-4 relative">
         {/* Brand Logo */}
         <Link
           to="/"
-          className="flex items-center gap-3.5 group shrink-0"
+          className="flex items-center gap-2.5 xl:gap-3.5 group shrink-0"
           aria-label="ERP Tech Pro Home"
         >
           <LogoEmblem size="sm" alt="ERP Tech Pro Logo" />
           <div className="flex flex-col leading-none">
-            <span className="font-display font-extrabold text-lg tracking-tight text-[#142029]">
+            <span className="font-display font-extrabold text-base xl:text-lg tracking-tight text-[#142029] whitespace-nowrap">
               ERP Tech <span className="text-emerald-600">Pro</span>
             </span>
 
@@ -54,13 +55,13 @@ export default function Navbar({ onOpenQuote }) {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="relative isolate hidden lg:flex items-center gap-1 bg-[#F6FBF8] border border-emerald-200 px-2 py-1.5 rounded-full">
+        <nav className="relative isolate hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#F6FBF8] border border-emerald-200 px-1.5 xl:px-2 py-1 xl:py-1.5 rounded-full">
           {NAV_LINKS.map((link) => {
             if (link.to === '/services') {
               return (
                 <div
                   key={link.to}
-                  className="relative"
+                  className="static"
                   onMouseEnter={() => setServicesOpen(true)}
                   onMouseLeave={() => setServicesOpen(false)}
                 >
@@ -68,7 +69,7 @@ export default function Navbar({ onOpenQuote }) {
                     to="/services"
                     onClick={() => setServicesOpen(false)}
                     className={() =>
-                      `relative inline-flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-full text-[12.5px] xl:text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                      `relative inline-flex items-center gap-1 px-1.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-[13px] font-semibold transition-colors whitespace-nowrap ${
                         isServicesActive
                           ? 'text-white'
                           : 'text-[#1d2b36] hover:text-emerald-700'
@@ -97,50 +98,58 @@ export default function Navbar({ onOpenQuote }) {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.97 }}
                         transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[600px] z-50"
+                        className="absolute left-1/2 -translate-x-1/2 top-[calc(100%-4px)] pt-3 w-[min(940px,calc(100vw-2rem))] z-50"
                       >
-                        <div className="rounded-3xl bg-white border border-emerald-100 shadow-[0_24px_60px_-15px_rgba(20,32,41,0.22)] p-4 max-h-[75vh] overflow-y-auto">
-                          <div className="grid grid-cols-2 gap-3">
-                            {SERVICES.map((svc) => (
-                              <Link
-                                key={svc.id}
-                                to={`/services/${svc.id}`}
-                                onClick={() => setServicesOpen(false)}
-                                className="group/item rounded-2xl bg-[#F8FCF9] hover:bg-white border border-emerald-100 hover:border-emerald-300 hover:shadow-md overflow-hidden transition-all flex flex-col"
-                              >
-                                {svc.image && (
-                                  <div className="relative h-24 w-full overflow-hidden bg-[#142029]">
-                                    <img
-                                      src={svc.image}
-                                      alt={svc.title}
-                                      className="animate-hero-pan w-full h-full object-cover transition-transform duration-500 group-hover/item:scale-105"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#142029]/65 via-transparent to-transparent" />
-                                    <span className="absolute left-2.5 bottom-2 px-2 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-emerald-800 shadow-xs">
-                                      {svc.badge}
+                        <div className="rounded-3xl bg-white border border-emerald-100 shadow-[0_24px_60px_-15px_rgba(20,32,41,0.22)] p-4 max-h-[80vh] overflow-y-auto">
+                          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                            {SERVICES.map((svc) => {
+                              const subItems = SUB_SERVICES.filter(
+                                (s) => s.parentServiceId === svc.id
+                              );
+                              return (
+                                <div
+                                  key={svc.id}
+                                  className="rounded-2xl bg-[#F8FCF9] border border-emerald-100/90 p-3 flex flex-col min-w-0"
+                                >
+                                  <Link
+                                    to={`/services/${svc.id}`}
+                                    onClick={() => setServicesOpen(false)}
+                                    className="group/item flex items-center gap-2.5 pb-2.5 mb-2 border-b border-emerald-100 min-w-0"
+                                  >
+                                    <span className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0 group-hover/item:bg-gradient-to-br group-hover/item:from-[#8CC63F] group-hover/item:to-[#599318] group-hover/item:border-transparent group-hover/item:text-white transition-all duration-200">
+                                      <ServiceIcon name={svc.icon} className="w-4 h-4" />
                                     </span>
-                                  </div>
-                                )}
-                                <div className="p-3 flex items-start gap-2.5">
-                                  <span className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0 group-hover/item:bg-gradient-to-br group-hover/item:from-[#8CC63F] group-hover/item:to-[#599318] group-hover/item:border-transparent group-hover/item:text-white transition-all duration-200">
-                                    <ServiceIcon name={svc.icon} className="w-4 h-4" />
-                                  </span>
-                                  <div className="min-w-0 flex-1">
-                                    <div className="text-xs sm:text-sm font-extrabold text-[#142029] group-hover/item:text-emerald-700 transition-colors truncate">
-                                      {svc.title}
+                                    <div className="min-w-0 flex-1">
+                                      <div className="text-xs font-extrabold text-[#142029] group-hover/item:text-emerald-700 transition-colors truncate">
+                                        {svc.title}
+                                      </div>
+                                      <div className="text-[10px] font-semibold text-emerald-700">
+                                        {subItems.length} Sub-Pages
+                                      </div>
                                     </div>
-                                    <p className="mt-0.5 text-[11px] text-[#557365] leading-snug line-clamp-2">
-                                      {svc.shortDesc}
-                                    </p>
+                                  </Link>
+
+                                  <div className="space-y-0.5 flex-1">
+                                    {subItems.map((sub) => (
+                                      <Link
+                                        key={sub.id}
+                                        to={`/services/${sub.id}`}
+                                        onClick={() => setServicesOpen(false)}
+                                        className="block px-2 py-1 rounded-lg text-[11px] font-semibold text-[#426053] hover:bg-white hover:text-emerald-700 transition-colors truncate"
+                                        title={sub.title}
+                                      >
+                                        {sub.title}
+                                      </Link>
+                                    ))}
                                   </div>
                                 </div>
-                              </Link>
-                            ))}
+                              );
+                            })}
                           </div>
 
                           <div className="mt-3 pt-3 border-t border-emerald-100 flex items-center justify-between px-1">
                             <span className="text-[11px] font-semibold text-[#557365]">
-                              4 Core Services • Scroll to browse
+                              4 Core Services &bull; {SUB_SERVICES.length} Dedicated Sub-Pages
                             </span>
                             <Link
                               to="/services"
@@ -165,7 +174,7 @@ export default function Navbar({ onOpenQuote }) {
                 to={link.to}
                 end={link.to === '/'}
                 className={({ isActive }) =>
-                  `relative px-2.5 xl:px-3 py-1.5 rounded-full text-[12.5px] xl:text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                  `relative px-1.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-[13px] font-semibold transition-colors whitespace-nowrap ${
                     isActive
                       ? 'text-white'
                       : 'text-[#1d2b36] hover:text-emerald-700'
@@ -190,17 +199,19 @@ export default function Navbar({ onOpenQuote }) {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
-          <MagneticButton className="hidden sm:inline-block">
-            <button
-              onClick={() => onOpenQuote()}
-              className="btn-shine inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1d2b36] hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold shadow-md shadow-[#1d2b36]/15 transition-all duration-200 cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-              Get a Free Quote
-              <ArrowUpRight className="w-4 h-4 text-emerald-300" />
-            </button>
-          </MagneticButton>
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="hidden sm:inline-block">
+            <MagneticButton>
+              <button
+                onClick={() => onOpenQuote()}
+                className="btn-shine inline-flex items-center gap-1.5 xl:gap-2 px-3 xl:px-4 py-2 xl:py-2.5 rounded-xl bg-[#1d2b36] hover:bg-emerald-600 text-white text-[11.5px] xl:text-sm font-semibold shadow-md shadow-[#1d2b36]/15 transition-all duration-200 cursor-pointer whitespace-nowrap"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                Get a Free Quote
+                <ArrowUpRight className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-emerald-300 shrink-0" />
+              </button>
+            </MagneticButton>
+          </div>
 
           <button
             onClick={() => setMobileOpen((v) => !v)}
@@ -239,18 +250,64 @@ export default function Navbar({ onOpenQuote }) {
                     {link.label}
                   </NavLink>
                   {link.to === '/services' && (
-                    <div className="pl-4 mt-1 mb-1 grid grid-cols-1 gap-1 border-l-2 border-emerald-200 ml-4">
-                      {SERVICES.map((svc) => (
-                        <Link
-                          key={svc.id}
-                          to={`/services/${svc.id}`}
-                          onClick={() => setMobileOpen(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#426053] hover:text-emerald-700 hover:bg-emerald-50"
-                        >
-                          <ServiceIcon name={svc.icon} className="w-3.5 h-3.5 text-emerald-600" />
-                          <span>{svc.title}</span>
-                        </Link>
-                      ))}
+                    <div className="mt-1.5 mb-2 ml-2 pl-2.5 space-y-1.5 border-l-2 border-emerald-200">
+                      {SERVICES.map((svc) => {
+                        const isExpanded = mobileExpandedService === svc.id;
+                        const subItems = SUB_SERVICES.filter(
+                          (s) => s.parentServiceId === svc.id
+                        );
+                        return (
+                          <div
+                            key={svc.id}
+                            className="rounded-xl border border-emerald-100 bg-[#F8FCF9] overflow-hidden"
+                          >
+                            <div className="flex items-center justify-between gap-2 px-2.5 py-2 min-w-0">
+                              <Link
+                                to={`/services/${svc.id}`}
+                                onClick={() => setMobileOpen(false)}
+                                className="flex items-center gap-2 min-w-0 flex-1 text-xs font-extrabold text-[#142029] hover:text-emerald-700"
+                              >
+                                <ServiceIcon
+                                  name={svc.icon}
+                                  className="w-3.5 h-3.5 text-emerald-600 shrink-0"
+                                />
+                                <span className="truncate">{svc.title}</span>
+                              </Link>
+                              {subItems.length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setMobileExpandedService(isExpanded ? '' : svc.id)
+                                  }
+                                  aria-label={`Toggle ${svc.title} sub-services`}
+                                  className="w-7 h-7 rounded-lg bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-50 flex items-center justify-center shrink-0 cursor-pointer"
+                                >
+                                  {isExpanded ? (
+                                    <Minus className="w-3.5 h-3.5" />
+                                  ) : (
+                                    <Plus className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                              )}
+                            </div>
+
+                            {isExpanded && subItems.length > 0 && (
+                              <div className="px-2 pb-2 pt-1 space-y-0.5 bg-white border-t border-emerald-100">
+                                {subItems.map((sub) => (
+                                  <Link
+                                    key={sub.id}
+                                    to={`/services/${sub.id}`}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="block px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#426053] hover:bg-emerald-50 hover:text-emerald-700 transition-colors truncate"
+                                  >
+                                    {sub.title}
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </div>

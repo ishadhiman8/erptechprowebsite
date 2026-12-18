@@ -18,14 +18,23 @@ import {
   TrendingUp,
   ShieldCheck,
   ArrowUpRight,
+  Boxes,
   CheckCircle2,
   Cloud,
+  Code2,
   Database,
   ExternalLink,
+  FileText,
+  LayoutTemplate,
+  MonitorSmartphone,
   MousePointer2,
+  Package,
+  RefreshCw,
   Rocket,
   Search,
   Sparkles,
+  Wrench,
+  Zap,
 } from 'lucide-react';
 import TechIcon from './TechIcon';
 import { CORE_TECH_GRID, TECH_STACKS } from '../data/siteData';
@@ -39,6 +48,18 @@ const ICON_MAP = {
   Smartphone,
   TrendingUp,
   ShieldCheck,
+  Boxes,
+  Code2,
+  Database,
+  FileText,
+  LayoutTemplate,
+  MonitorSmartphone,
+  Package,
+  RefreshCw,
+  Search,
+  Sparkles,
+  Wrench,
+  Zap,
 };
 
 export function ServiceIcon({ name, className = 'w-6 h-6' }) {
@@ -47,10 +68,10 @@ export function ServiceIcon({ name, className = 'w-6 h-6' }) {
 }
 
 const REVEAL_VARIANTS = {
-  up: { hidden: { opacity: 0, y: 26 }, show: { opacity: 1, y: 0 } },
-  left: { hidden: { opacity: 0, x: -36 }, show: { opacity: 1, x: 0 } },
-  right: { hidden: { opacity: 0, x: 36 }, show: { opacity: 1, x: 0 } },
-  scale: { hidden: { opacity: 0, scale: 0.92 }, show: { opacity: 1, scale: 1 } },
+  up: { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } },
+  left: { hidden: { opacity: 0, x: -20 }, show: { opacity: 1, x: 0 } },
+  right: { hidden: { opacity: 0, x: 20 }, show: { opacity: 1, x: 0 } },
+  scale: { hidden: { opacity: 0, scale: 0.94 }, show: { opacity: 1, scale: 1 } },
 };
 
 export function Reveal({
@@ -106,7 +127,7 @@ export function MagneticButton({ children, className = '', strength = 0.3 }) {
       style={{ x: springX, y: springY }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`inline-block ${className}`}
+      className={className ? className : 'inline-block'}
     >
       {children}
     </motion.div>
@@ -1399,10 +1420,10 @@ export function PortfolioBrowserCard({
   fallbackMockup = null,
 }) {
   return (
-    <div className="group h-full rounded-3xl bg-white border border-emerald-100/90 p-3.5 shadow-[0_10px_32px_-12px_rgba(20,32,41,0.08)] hover:border-emerald-300 hover:shadow-[0_18px_40px_-14px_rgba(89,147,24,0.18)] flex flex-col justify-between transition-colors duration-300">
-      <div>
+    <div className="group h-full w-full min-w-0 rounded-3xl bg-white border border-emerald-100/90 p-3.5 shadow-[0_10px_32px_-12px_rgba(20,32,41,0.08)] hover:border-emerald-300 hover:shadow-[0_18px_40px_-14px_rgba(89,147,24,0.18)] flex flex-col justify-between transition-colors duration-300">
+      <div className="min-w-0 w-full">
         {/* Inset Rounded Browser Window */}
-        <div className="rounded-2xl overflow-hidden border border-slate-200/80 bg-[#F8FAF9]">
+        <div className="w-full min-w-0 rounded-2xl overflow-hidden border border-slate-200/80 bg-[#F8FAF9]">
           <div className="px-3.5 py-2.5 bg-[#F8FAFC] border-b border-slate-200/70 flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 shrink-0">
               <div className="flex items-center gap-1.5">
@@ -1460,8 +1481,8 @@ export function PortfolioBrowserCard({
       </div>
 
       {/* Footer Row matching screenshot */}
-      <div className="pt-4 pb-1.5 px-2 flex items-center justify-between gap-3">
-        <div className="min-w-0">
+      <div className="pt-4 pb-1.5 px-2 flex items-center justify-between gap-3 min-w-0">
+        <div className="min-w-0 flex-1">
           <h3 className="text-base sm:text-[17px] font-extrabold text-[#142029] group-hover:text-emerald-700 transition-colors truncate">
             {project.title}
           </h3>

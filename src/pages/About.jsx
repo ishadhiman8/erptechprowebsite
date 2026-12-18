@@ -182,9 +182,9 @@ export default function About({ onOpenQuote }) {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-10 bg-white">
+      <section className="py-10 bg-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8">
-          <Reveal dir="left" className="card-shine rounded-3xl bg-[#F6FBF8] border border-emerald-100 p-8 sm:p-10 hover:border-emerald-300 transition-colors">
+          <Reveal dir="left" className="min-w-0 card-shine rounded-3xl bg-[#F6FBF8] border border-emerald-100 p-8 sm:p-10 hover:border-emerald-300 transition-colors">
             <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
               Our Mission
             </span>
@@ -211,7 +211,7 @@ export default function About({ onOpenQuote }) {
           <Reveal
             dir="right"
             delay={0.1}
-            className="card-shine rounded-3xl bg-mesh-emerald text-white p-8 sm:p-10 relative overflow-hidden"
+            className="min-w-0 card-shine rounded-3xl bg-mesh-emerald text-white p-8 sm:p-10 relative overflow-hidden"
           >
             <AuroraBackdrop dark />
             <div className="relative">
@@ -439,7 +439,7 @@ export default function About({ onOpenQuote }) {
       </section>
 
       {/* Offices */}
-      <section className="py-10 bg-[#F6FBF8]">
+      <section className="py-10 bg-[#F6FBF8] overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Our Offices"
@@ -450,7 +450,7 @@ export default function About({ onOpenQuote }) {
 
           <div className="grid sm:grid-cols-2 max-w-4xl mx-auto gap-6">
             {COMPANY.offices.map((office, idx) => (
-              <Reveal key={office.city} dir={idx === 0 ? 'left' : 'right'} delay={idx * 0.08}>
+              <Reveal key={office.city} dir={idx === 0 ? 'left' : 'right'} delay={idx * 0.08} className="min-w-0">
                 <TiltCard className="group card-shine h-full rounded-3xl bg-white border border-emerald-100 p-6 shadow-sm hover:border-emerald-300 hover:shadow-lg">
                   <div className="flex items-center justify-between mb-3">
                     <Globe2 className="w-5 h-5 text-emerald-600 group-hover:rotate-12 transition-transform" />

@@ -266,7 +266,7 @@ export default function Projects({ onOpenQuote }) {
                     viewport={{ once: true, amount: 0.08 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.5, delay: (idx % 3) * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full"
+                    className="h-full min-w-0"
                   >
                     <PortfolioBrowserCard
                       project={project}

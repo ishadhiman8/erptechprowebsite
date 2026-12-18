@@ -101,11 +101,11 @@ export default function Contact() {
       </section>
 
       {/* 2. Inquiry Form & Direct Info Grid */}
-      <section className="py-10 lg:py-14 bg-white">
+      <section className="py-10 lg:py-14 bg-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:items-stretch">
           {/* Left Column: Project Brief Form */}
-          <div className="lg:col-span-7 flex">
-            <Reveal dir="left" className="w-full h-full rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div className="lg:col-span-7 flex min-w-0">
+            <Reveal dir="left" className="w-full min-w-0 h-full rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
               {submitted ? (
                 <div className="my-auto py-14 text-center">
                   <div className="w-16 h-16 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-600/20">
@@ -304,8 +304,8 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Direct Channels + Office Addresses */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <Reveal dir="right" delay={0.08}>
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6 min-w-0">
+            <Reveal dir="right" delay={0.08} className="min-w-0">
               <TiltCard dark tiltStrength={3} className="card-shine rounded-3xl bg-mesh-emerald text-white p-6 sm:p-7">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-300">
                 <Clock className="w-4 h-4" />
@@ -339,7 +339,7 @@ export default function Contact() {
                   className="flex items-center gap-3.5 rounded-2xl glass-dark p-3.5 hover:bg-white/15 transition-colors"
                 >
                   <Phone className="w-5 h-5 text-emerald-300 shrink-0" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[11px] uppercase tracking-wider text-emerald-200/70">
                       Call / WhatsApp Us
                     </p>
@@ -351,7 +351,7 @@ export default function Contact() {
 
                 <div className="flex items-center gap-3.5 rounded-2xl glass-dark p-3.5">
                   <ShieldCheck className="w-5 h-5 text-emerald-300 shrink-0" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[11px] uppercase tracking-wider text-emerald-200/70">
                       Post-Launch Care
                     </p>
