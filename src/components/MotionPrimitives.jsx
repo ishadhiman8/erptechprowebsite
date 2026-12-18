@@ -636,17 +636,17 @@ export function HeroLaptopOrbit() {
   const activeLine = lineIndexRaw === -1 ? INDEXED_HERO_LINES.length - 1 : lineIndexRaw;
 
   return (
-    <div className="relative w-full h-[460px] flex items-center justify-center pt-10 select-none">
+    <div className="relative w-full h-[330px] sm:h-[430px] lg:h-[460px] flex items-center justify-center pt-8 sm:pt-10 select-none">
       {/* Pulsing Emerald Glow Core */}
       <span
         aria-hidden="true"
-        className="absolute w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl animate-glow-pulse pointer-events-none"
+        className="absolute w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-emerald-400/20 blur-3xl animate-glow-pulse pointer-events-none"
       />
 
       {/* Outer Orbit Ring (Clockwise 44s, Upright Counter-Rotated Tech Icons) */}
       <div
         aria-hidden="true"
-        className="animate-orbit-44 absolute w-[410px] h-[410px] xl:w-[440px] xl:h-[440px] rounded-full border border-dashed border-emerald-400/45 pointer-events-none"
+        className="animate-orbit-44 absolute w-[275px] h-[275px] sm:w-[390px] sm:h-[390px] lg:w-[410px] lg:h-[410px] xl:w-[440px] xl:h-[440px] rounded-full border border-dashed border-emerald-400/45 pointer-events-none"
       >
         {OUTER_ORBIT_TECH.map((item) => {
           const rad = (item.angle * Math.PI) / 180;
@@ -658,8 +658,8 @@ export function HeroLaptopOrbit() {
               style={{ left: `${xPct}%`, top: `${yPct}%` }}
               className="absolute -translate-x-1/2 -translate-y-1/2"
             >
-              <div className="animate-orbit-44-counter w-11 h-11 rounded-2xl bg-white border border-emerald-200 shadow-lg shadow-emerald-900/10 flex items-center justify-center">
-                <TechIcon name={item.name} className="w-6 h-6" />
+              <div className="animate-orbit-44-counter w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white border border-emerald-200 shadow-lg shadow-emerald-900/10 flex items-center justify-center">
+                <TechIcon name={item.name} className="w-4 h-4 sm:w-6 sm:h-6" />
               </div>
             </div>
           );
@@ -669,7 +669,7 @@ export function HeroLaptopOrbit() {
       {/* Inner Orbit Ring (Counter-Clockwise 32s) */}
       <div
         aria-hidden="true"
-        className="animate-orbit-32-rev absolute w-[300px] h-[300px] xl:w-[325px] xl:h-[325px] rounded-full border border-dashed border-emerald-500/35 pointer-events-none"
+        className="animate-orbit-32-rev absolute w-[205px] h-[205px] sm:w-[290px] sm:h-[290px] lg:w-[300px] lg:h-[300px] xl:w-[325px] xl:h-[325px] rounded-full border border-dashed border-emerald-500/35 pointer-events-none"
       >
         {INNER_ORBIT_TECH.map((item) => {
           const rad = (item.angle * Math.PI) / 180;
@@ -681,8 +681,8 @@ export function HeroLaptopOrbit() {
               style={{ left: `${xPct}%`, top: `${yPct}%` }}
               className="absolute -translate-x-1/2 -translate-y-1/2"
             >
-              <div className="animate-orbit-32-counter w-10 h-10 rounded-xl bg-white border border-emerald-200 shadow-md shadow-emerald-900/10 flex items-center justify-center">
-                <TechIcon name={item.name} className="w-5 h-5" />
+              <div className="animate-orbit-32-counter w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white border border-emerald-200 shadow-md shadow-emerald-900/10 flex items-center justify-center">
+                <TechIcon name={item.name} className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             </div>
           );
@@ -690,22 +690,22 @@ export function HeroLaptopOrbit() {
       </div>
 
       {/* Central MacBook-Style Split Live Preview Laptop */}
-      <div className="relative z-10 mt-6 w-[355px] xl:w-[395px]">
+      <div className="relative z-10 mt-6 w-[285px] sm:w-[355px] xl:w-[395px] max-w-full">
         <div className="rounded-t-2xl bg-[#142029] border-2 border-[#263847] shadow-2xl overflow-hidden">
           {/* Top Chrome Bar */}
-          <div className="flex items-center gap-1.5 px-3.5 py-2 bg-[#1c2b36] border-b border-white/10">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-300" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-            <span className="ml-2 text-[10px] font-mono text-emerald-100/65">
+          <div className="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 bg-[#1c2b36] border-b border-white/10">
+            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-rose-400" />
+            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-300" />
+            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400" />
+            <span className="ml-2 text-[9px] sm:text-[10px] font-mono text-emerald-100/65">
               App.jsx — live preview
             </span>
           </div>
 
           {/* Split Screen: Typing Editor Left + Live Preview Right */}
-          <div className="grid grid-cols-2 h-[205px]">
+          <div className="grid grid-cols-2 h-[165px] sm:h-[205px]">
             {/* Left: Typing Code */}
-            <pre className="bg-[#0f1921] p-3 font-mono text-[9.5px] leading-[1.9] overflow-hidden border-r border-white/10">
+            <pre className="bg-[#0f1921] p-2 sm:p-3 font-mono text-[7.5px] sm:text-[9.5px] leading-[1.85] sm:leading-[1.9] overflow-hidden border-r border-white/10">
               {INDEXED_HERO_LINES.map((line, idx) => (
                 <div key={idx} className="whitespace-pre truncate min-h-[1.9em]">
                   <span className="inline-block w-3.5 text-emerald-200/30 select-none">
@@ -805,39 +805,39 @@ export function HeroLaptopOrbit() {
         </div>
 
         {/* Laptop Keyboard Lip */}
-        <div className="mx-auto w-[106%] -ml-[3%] h-3 rounded-b-xl bg-gradient-to-b from-[#cfd9d3] to-[#98a9a0] shadow-lg flex justify-center">
-          <span className="w-16 h-1 rounded-b-md bg-[#75877e]" />
+        <div className="mx-auto w-[104%] -ml-[2%] sm:w-[106%] sm:-ml-[3%] h-2.5 sm:h-3 rounded-b-xl bg-gradient-to-b from-[#cfd9d3] to-[#98a9a0] shadow-lg flex justify-center">
+          <span className="w-12 sm:w-16 h-1 rounded-b-md bg-[#75877e]" />
         </div>
       </div>
 
       {/* 3 Bobbing Glass Metric Chips (Matching ERP Tech Pro Data & Green/White Theme) */}
-      <div className="animate-bob absolute top-0 left-3 z-20 rounded-2xl bg-white border border-emerald-200 px-3.5 py-2.5 shadow-xl flex items-center gap-2.5">
-        <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-          <TrendingUp className="w-4 h-4" />
+      <div className="animate-bob absolute top-0 left-0 sm:left-3 z-20 rounded-xl sm:rounded-2xl bg-white border border-emerald-200 px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 shadow-xl flex items-center gap-2 sm:gap-2.5">
+        <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+          <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </span>
         <div className="leading-tight">
-          <p className="text-xs font-extrabold text-[#142029]">Website SEO</p>
-          <p className="text-[10px] text-[#557365]">Google Page-1</p>
+          <p className="text-[10.5px] sm:text-xs font-extrabold text-[#142029]">Website SEO</p>
+          <p className="text-[9px] sm:text-[10px] text-[#557365]">Google Page-1</p>
         </div>
       </div>
 
-      <div className="animate-bob-delayed absolute top-10 right-0 z-20 rounded-2xl bg-white border border-emerald-200 px-3.5 py-2.5 shadow-xl flex items-center gap-2.5">
-        <span className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-          <ShieldCheck className="w-4 h-4" />
+      <div className="animate-bob-delayed absolute top-6 sm:top-10 right-0 z-20 rounded-xl sm:rounded-2xl bg-white border border-emerald-200 px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 shadow-xl flex items-center gap-2 sm:gap-2.5">
+        <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+          <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </span>
         <div className="leading-tight">
-          <p className="text-xs font-extrabold text-[#142029]">99%</p>
-          <p className="text-[10px] text-[#557365]">Client Satisfaction</p>
+          <p className="text-[10.5px] sm:text-xs font-extrabold text-[#142029]">99%</p>
+          <p className="text-[9px] sm:text-[10px] text-[#557365]">Client Satisfaction</p>
         </div>
       </div>
 
-      <div className="animate-bob absolute bottom-0 right-4 z-20 rounded-2xl bg-white border border-emerald-200 px-3.5 py-2.5 shadow-xl flex items-center gap-2.5">
-        <span className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
-          <Rocket className="w-4 h-4" />
+      <div className="animate-bob absolute bottom-0 right-1 sm:right-4 z-20 rounded-xl sm:rounded-2xl bg-white border border-emerald-200 px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 shadow-xl flex items-center gap-2 sm:gap-2.5">
+        <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+          <Rocket className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </span>
         <div className="leading-tight">
-          <p className="text-xs font-extrabold text-[#142029]">50+</p>
-          <p className="text-[10px] text-[#557365]">Websites &amp; Apps</p>
+          <p className="text-[10.5px] sm:text-xs font-extrabold text-[#142029]">50+</p>
+          <p className="text-[9px] sm:text-[10px] text-[#557365]">Websites &amp; Apps</p>
         </div>
       </div>
     </div>

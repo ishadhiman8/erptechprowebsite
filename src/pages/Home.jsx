@@ -256,10 +256,10 @@ export default function Home({ onOpenQuote }) {
 
             {/* Right Interactive Orbit & Laptop Live Preview Showcase */}
             <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 hidden lg:flex items-center justify-center relative"
+              className="lg:col-span-6 min-w-0 flex items-center justify-center relative mt-4 lg:mt-0"
             >
               <HeroLaptopOrbit />
             </motion.div>
