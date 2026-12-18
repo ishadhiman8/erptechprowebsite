@@ -214,7 +214,12 @@ export default function Process({ onOpenQuote }) {
     <>
       <SEO
         title="Our Process"
-        description="Discover ERP Tech Pro's delivery workflow for Website Design, Software Development, Website SEO, and Application Development at www.gurudesi.com."
+        description="Structured engineering workflow from ERP Tech Pro, Near Golden Future Library, Roorkee, Haridwar, Uttarakhand - 247667 for Website Design, Software, SEO & Apps."
+        keywords={['Software Development Process Roorkee', 'Web Design Workflow Uttarakhand']}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Our Process', path: '/process' },
+        ]}
       />
 
       {/* Hero */}

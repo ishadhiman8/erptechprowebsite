@@ -56,7 +56,12 @@ export default function Technologies({ onOpenQuote }) {
     <>
       <SEO
         title="Technologies"
-        description="Explore ERP Tech Pro's technology stack for Website Design, Software Development, Website SEO, and Application Development at www.gurudesi.com."
+        description="Modern tech stack at ERP Tech Pro, Roorkee (Near Golden Future Library, Roorkee, Haridwar, Uttarakhand - 247667) powering React.js, PHP/Laravel, WordPress, SEO & Mobile Apps."
+        keywords={['React Software Developers Roorkee', 'PHP Laravel Development Roorkee']}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Technologies', path: '/technologies' },
+        ]}
       />
 
       {/* Hero */}

@@ -143,8 +143,21 @@ export default function Home({ onOpenQuote }) {
   return (
     <>
       <SEO
-        title="Home"
-        description="ERP Tech Pro (www.gurudesi.com) — Where Imagination Meets Innovation. Website Design, Software Development, Website SEO, and Application Development."
+        title="Website Design, Software Development & SEO in Roorkee"
+        description="ERP Tech Pro — Near Golden Future Library, Roorkee, Haridwar, Uttarakhand - 247667. Website Design, Software Development, Website SEO, and Application Development."
+        keywords={[
+          'Best Website Design Company in Roorkee',
+          'Software Development Company Roorkee',
+          'Website SEO Services in Roorkee',
+          'Mobile Application Development Roorkee Uttarakhand',
+        ]}
+        image="/images/service-web-design.jpg"
+        schema={{
+          '@type': 'WebSite',
+          name: 'ERP Tech Pro — Roorkee',
+          url: 'https://www.gurudesi.com/',
+          publisher: { '@id': 'https://www.gurudesi.com/#localbusiness' },
+        }}
       />
 
       {/* 1. HERO SECTION */}
@@ -206,25 +219,25 @@ export default function Home({ onOpenQuote }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.24 }}
-                className="flex flex-wrap items-center gap-4 pt-1"
+                className="flex flex-nowrap items-center gap-2.5 sm:gap-4 pt-1"
               >
-                <MagneticButton>
+                <MagneticButton className="flex-1 sm:flex-none min-w-0">
                   <button
                     onClick={() => onOpenQuote()}
-                    className="btn-shine inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-sm sm:text-base shadow-xl shadow-emerald-600/25 transition-all duration-200 cursor-pointer"
+                    className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-7 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-xs sm:text-base shadow-xl shadow-emerald-600/25 transition-all duration-200 cursor-pointer whitespace-nowrap"
                   >
-                    <Sparkles className="w-4 h-4 text-emerald-200" />
+                    <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-200 shrink-0" />
                     Get a Free Quote
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   </button>
                 </MagneticButton>
 
                 <Link
                   to="/projects"
-                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-white/95 hover:bg-emerald-50 border border-emerald-200 text-[#142029] font-bold text-sm sm:text-base shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+                  className="flex-1 sm:flex-none min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-7 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-white/95 hover:bg-emerald-50 border border-emerald-200 text-[#142029] font-bold text-xs sm:text-base shadow-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   Explore Our Work
-                  <ArrowUpRight className="w-4 h-4 text-emerald-600" />
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" />
                 </Link>
               </motion.div>
 
@@ -960,7 +973,7 @@ export default function Home({ onOpenQuote }) {
                     <BlogAnimatedVisual post={post} />
                     <div className="p-5">
                       <h3 className="text-base sm:text-lg font-bold text-[#142029] group-hover:text-emerald-700 transition-colors leading-snug">
-                        {post.title}
+                        <Link to={`/blog/${post.id}`}>{post.title}</Link>
                       </h3>
                       <p className="mt-2 text-xs sm:text-sm text-[#426053] leading-relaxed line-clamp-2">
                         {post.excerpt}
@@ -970,7 +983,7 @@ export default function Home({ onOpenQuote }) {
                   <div className="px-5 pb-5 pt-3 border-t border-emerald-100 flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#557365]">{post.author}</span>
                     <Link
-                      to="/blog"
+                      to={`/blog/${post.id}`}
                       className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-900"
                     >
                       Read More
@@ -1005,20 +1018,20 @@ export default function Home({ onOpenQuote }) {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row lg:flex-row items-center gap-5 shrink-0">
-              <div className="flex flex-col sm:flex-row gap-3.5">
-                <MagneticButton>
+            <div className="flex flex-col sm:flex-row lg:flex-row items-stretch sm:items-center gap-5 shrink-0">
+              <div className="flex flex-nowrap items-center gap-2.5 sm:gap-3.5">
+                <MagneticButton className="flex-1 sm:flex-none min-w-0">
                   <button
                     onClick={() => onOpenQuote()}
-                    className="btn-shine inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-[#142029] font-extrabold text-sm sm:text-base shadow-xl transition-all cursor-pointer whitespace-nowrap"
+                    className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-7 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-[#142029] font-extrabold text-xs sm:text-base shadow-xl transition-all cursor-pointer whitespace-nowrap"
                   >
                     Get a Free Quote
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   </button>
                 </MagneticButton>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl glass-dark hover:bg-white/15 text-white font-bold text-sm sm:text-base transition-all whitespace-nowrap"
+                  className="flex-1 sm:flex-none min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-7 py-3 sm:py-4 rounded-xl sm:rounded-2xl glass-dark hover:bg-white/15 text-white font-bold text-xs sm:text-base transition-all whitespace-nowrap"
                 >
                   Talk to an Architect
                 </Link>

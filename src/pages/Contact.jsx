@@ -75,7 +75,17 @@ export default function Contact() {
     <>
       <SEO
         title="Contact Us"
-        description="Start a Website Design, Software Development, Website SEO, or Application Development project with ERP Tech Pro (www.gurudesi.com)."
+        description="Contact ERP Tech Pro at Near Golden Future Library, Roorkee, Haridwar, Uttarakhand - 247667 (+91 7599020021) for Website Design, Software Development, Website SEO & Apps."
+        keywords={['Contact ERP Tech Pro Roorkee', 'Web Developer Phone Number Roorkee']}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Contact Us', path: '/contact' },
+        ]}
+        schema={{
+          '@type': 'ContactPage',
+          name: 'Contact ERP Tech Pro Roorkee',
+          mainEntity: { '@id': 'https://www.gurudesi.com/#localbusiness' },
+        }}
       />
 
       {/* 1. Hero Header */}
@@ -104,8 +114,8 @@ export default function Contact() {
       <section className="py-10 lg:py-14 bg-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:items-stretch">
           {/* Left Column: Project Brief Form */}
-          <div className="lg:col-span-7 flex min-w-0">
-            <Reveal dir="left" className="w-full min-w-0 h-full rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div className="lg:col-span-7 flex min-w-0 ">
+            <Reveal dir="left" className="w-full min-w-0 h-full rounded-3xl bg-[#F8FCF9] border border-emerald-100 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-5">
               {submitted ? (
                 <div className="my-auto py-14 text-center">
                   <div className="w-16 h-16 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-600/20">
@@ -144,7 +154,7 @@ export default function Contact() {
                 <form onSubmit={handleSubmit} className="h-full flex flex-col justify-between gap-5">
                   <div className="space-y-5">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#335043] mb-2.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#335043] mb-5">
                         1. Select Services Interested In
                       </label>
                       <div className="flex flex-wrap gap-2">
@@ -155,11 +165,10 @@ export default function Contact() {
                               type="button"
                               key={svc.id}
                               onClick={() => toggleService(svc.title)}
-                              className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                                active
-                                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                                  : 'bg-white text-[#294639] border-emerald-200/80 hover:border-emerald-400'
-                              }`}
+                              className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${active
+                                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                                : 'bg-white text-[#294639] border-emerald-200/80 hover:border-emerald-400'
+                                }`}
                             >
                               {svc.title}
                             </button>
@@ -169,25 +178,8 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#335043] mb-2.5">
-                        2. Engagement Type
-                      </label>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        {ENGAGEMENT_TYPES.map((tier) => (
-                          <button
-                            type="button"
-                            key={tier}
-                            onClick={() => setEngagementType(tier)}
-                            className={`py-2.5 px-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                              engagementType === tier
-                                ? 'bg-emerald-50 text-emerald-800 border-emerald-500 ring-1 ring-emerald-500'
-                                : 'bg-white text-[#426053] border-emerald-200/70 hover:border-emerald-400'
-                            }`}
-                          >
-                            {tier}
-                          </button>
-                        ))}
-                      </div>
+
+
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-4">
@@ -307,58 +299,58 @@ export default function Contact() {
           <div className="lg:col-span-5 flex flex-col justify-between gap-6 min-w-0">
             <Reveal dir="right" delay={0.08} className="min-w-0">
               <TiltCard dark tiltStrength={3} className="card-shine rounded-3xl bg-mesh-emerald text-white p-6 sm:p-7">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-300">
-                <Clock className="w-4 h-4" />
-                Fast Response Guarantee
-              </span>
-              <h2 className="mt-2 text-2xl font-extrabold">Direct Channels</h2>
-              <p className="mt-1.5 text-sm text-emerald-100/80">
-                Prefer direct email, phone, or WhatsApp? Reach our team right away.
-              </p>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-300">
+                  <Clock className="w-4 h-4" />
+                  Fast Response Guarantee
+                </span>
+                <h2 className="mt-2 text-2xl font-extrabold">Direct Channels</h2>
+                <p className="mt-1.5 text-sm text-emerald-100/80">
+                  Prefer direct email, phone, or WhatsApp? Reach our team right away.
+                </p>
 
-              <div className="mt-5 space-y-3">
-                <a
-                  href={`mailto:${COMPANY.email}`}
-                  className="flex items-center gap-3.5 rounded-2xl glass-dark p-3.5 hover:bg-white/15 transition-colors"
-                >
-                  <Mail className="w-5 h-5 text-emerald-300 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-[11px] uppercase tracking-wider text-emerald-200/70">
-                      Official Emails
-                    </p>
-                    <p className="text-sm font-bold truncate">
-                      {COMPANY.email} • {COMPANY.supportEmail}
-                    </p>
-                  </div>
-                </a>
+                <div className="mt-5 space-y-3">
+                  <a
+                    href={`mailto:${COMPANY.email}`}
+                    className="flex items-center gap-3.5 rounded-2xl glass-dark p-3.5 hover:bg-white/15 transition-colors"
+                  >
+                    <Mail className="w-5 h-5 text-emerald-300 shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-[11px] uppercase tracking-wider text-emerald-200/70">
+                        Official Emails
+                      </p>
+                      <p className="text-sm font-bold truncate">
+                        {COMPANY.email} • {COMPANY.supportEmail}
+                      </p>
+                    </div>
+                  </a>
 
-                <a
-                  href={COMPANY.whatsapp}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-3.5 rounded-2xl glass-dark p-3.5 hover:bg-white/15 transition-colors"
-                >
-                  <Phone className="w-5 h-5 text-emerald-300 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-[11px] uppercase tracking-wider text-emerald-200/70">
-                      Call / WhatsApp Us
-                    </p>
-                    <p className="text-sm font-bold">
-                      {COMPANY.phone} • {COMPANY.phoneSecondary}
-                    </p>
-                  </div>
-                </a>
+                  <a
+                    href={COMPANY.whatsapp}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3.5 rounded-2xl glass-dark p-3.5 hover:bg-white/15 transition-colors"
+                  >
+                    <Phone className="w-5 h-5 text-emerald-300 shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-[11px] uppercase tracking-wider text-emerald-200/70">
+                        Call / WhatsApp Us
+                      </p>
+                      <p className="text-sm font-bold">
+                        {COMPANY.phone} • {COMPANY.phoneSecondary}
+                      </p>
+                    </div>
+                  </a>
 
-                <div className="flex items-center gap-3.5 rounded-2xl glass-dark p-3.5">
-                  <ShieldCheck className="w-5 h-5 text-emerald-300 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-[11px] uppercase tracking-wider text-emerald-200/70">
-                      Post-Launch Care
-                    </p>
-                    <p className="text-sm font-bold">Staff Training &amp; Dedicated Support</p>
+                  <div className="flex items-center gap-3.5 rounded-2xl glass-dark p-3.5">
+                    <ShieldCheck className="w-5 h-5 text-emerald-300 shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-[11px] uppercase tracking-wider text-emerald-200/70">
+                        Post-Launch Care
+                      </p>
+                      <p className="text-sm font-bold">Staff Training &amp; Dedicated Support</p>
+                    </div>
                   </div>
                 </div>
-              </div>
               </TiltCard>
             </Reveal>
 
@@ -421,11 +413,10 @@ export default function Contact() {
                     key={loc.id}
                     type="button"
                     onClick={() => setActiveMapId(loc.id)}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      activeMapId === loc.id
-                        ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
-                        : 'bg-white text-[#294639] border border-emerald-200 hover:border-emerald-400'
-                    }`}
+                    className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeMapId === loc.id
+                      ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                      : 'bg-white text-[#294639] border border-emerald-200 hover:border-emerald-400'
+                      }`}
                   >
                     {loc.label}
                   </button>

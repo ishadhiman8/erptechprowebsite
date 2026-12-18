@@ -29,7 +29,23 @@ export default function Faq({ onOpenQuote }) {
     <>
       <SEO
         title="FAQs"
-        description="Frequently asked questions about ERP Tech Pro (www.gurudesi.com)—Website Design, Software Development, Website SEO, and Application Development."
+        description="Answers from ERP Tech Pro (Near Golden Future Library, Roorkee, Haridwar, Uttarakhand - 247667) covering Website Design, Software Development, Website SEO & Mobile Apps."
+        keywords={['ERP Tech Pro Roorkee FAQ', 'Website Design Questions Roorkee']}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'FAQs', path: '/faq' },
+        ]}
+        schema={{
+          '@type': 'FAQPage',
+          mainEntity: FAQS.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer,
+            },
+          })),
+        }}
       />
 
       {/* Hero */}

@@ -112,7 +112,33 @@ export default function ServiceDetail({ onOpenQuote }) {
 
   return (
     <>
-      <SEO title={service.title} description={service.fullDesc} />
+      <SEO
+        title={service.title}
+        description={`${service.fullDesc} Delivered by ERP Tech Pro, Near Golden Future Library, Roorkee, Haridwar, Uttarakhand - 247667.`}
+        keywords={[
+          `${service.title} in Roorkee`,
+          `${service.title} Uttarakhand`,
+          service.title,
+          ...(service.tech || []),
+        ]}
+        image={service.image || '/logo.png'}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+          ...(subService
+            ? [{ name: subService.groupTitle, path: `/services#${subService.group}` }]
+            : []),
+          { name: service.title, path: `/services/${service.id}` },
+        ]}
+        schema={{
+          '@type': 'Service',
+          name: service.title,
+          serviceType: service.title,
+          description: service.fullDesc,
+          provider: { '@id': 'https://www.gurudesi.com/#localbusiness' },
+          areaServed: ['Roorkee', 'Haridwar', 'Uttarakhand', 'India'],
+        }}
+      />
 
       {/* 1. COMPACT SERVICE HERO WITH BREADCRUMB */}
       <section className="pt-24 pb-10 lg:pt-28 lg:pb-12 bg-mesh-light relative overflow-hidden border-b border-emerald-100">

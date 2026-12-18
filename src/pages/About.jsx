@@ -87,7 +87,13 @@ export default function About({ onOpenQuote }) {
     <>
       <SEO
         title="About Us"
-        description="Learn about ERP Tech Pro (www.gurudesi.com)—specializing in Website Design, Software Development, Website SEO, and Application Development across Roorkee and Saharanpur."
+        description="Meet ERP Tech Pro at Near Golden Future Library, Roorkee, Haridwar, Uttarakhand - 247667 — delivering Website Design, Software Development, Website SEO, and Application Development."
+        keywords={['About ERP Tech Pro Roorkee', 'IT Company in Roorkee Haridwar Uttarakhand']}
+        image="/images/about-team-collab.jpg"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'About Us', path: '/about' },
+        ]}
       />
 
       {/* Hero Banner */}
@@ -309,12 +315,12 @@ export default function About({ onOpenQuote }) {
             description="Our specialists in Website Design, Software Development, Website SEO, and Application Development."
           />
 
-          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 xl:gap-5">
+          <StaggerGrid className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 xl:gap-5">
             {TEAM_MEMBERS.map((leader) => (
-              <StaggerItem key={leader.name}>
-                <TiltCard className="group card-shine h-full rounded-3xl bg-white border border-emerald-100/90 overflow-hidden shadow-[0_10px_30px_-14px_rgba(20,32,41,0.10)] hover:border-emerald-300 hover:shadow-[0_20px_45px_-12px_rgba(89,147,24,0.18)] transition-all duration-400 flex flex-col items-center text-center pb-5">
+              <StaggerItem key={leader.name} className="min-w-0">
+                <TiltCard className="group card-shine h-full min-w-0 rounded-2xl sm:rounded-3xl bg-white border border-emerald-100/90 overflow-hidden shadow-[0_10px_30px_-14px_rgba(20,32,41,0.10)] hover:border-emerald-300 hover:shadow-[0_20px_45px_-12px_rgba(89,147,24,0.18)] transition-all duration-400 flex flex-col items-center text-center pb-4 sm:pb-5">
                   {/* Green Gradient Top Banner with Translucent Circles */}
-                  <div className="relative w-full h-20 bg-gradient-to-br from-[#8CC63F] via-[#72B325] to-[#447313] overflow-hidden shrink-0">
+                  <div className="relative w-full h-14 sm:h-20 bg-gradient-to-br from-[#8CC63F] via-[#72B325] to-[#447313] overflow-hidden shrink-0">
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute -top-6 -left-6 w-20 h-20 rounded-full bg-white/15"
@@ -326,7 +332,7 @@ export default function About({ onOpenQuote }) {
                   </div>
 
                   {/* Overlapping Circular Photo with Dashed Emerald Orbit Ring */}
-                  <div className="-mt-12 relative z-10 w-24 h-24 rounded-full p-1 bg-white shadow-lg">
+                  <div className="-mt-9 sm:-mt-12 relative z-10 w-18 h-18 sm:w-24 sm:h-24 rounded-full p-1 bg-white shadow-lg">
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute -inset-1.5 rounded-full border-2 border-dashed border-emerald-400/75 group-hover:rotate-45 transition-transform duration-700"
@@ -349,12 +355,12 @@ export default function About({ onOpenQuote }) {
                     </div>
                   </div>
 
-                  <div className="px-3.5 pt-3.5 flex-1 flex flex-col items-center justify-between w-full">
-                    <div>
-                      <h3 className="text-[15px] xl:text-base font-extrabold font-display text-[#142029] group-hover:text-emerald-700 transition-colors leading-snug">
+                  <div className="px-2.5 sm:px-3.5 pt-2.5 sm:pt-3.5 flex-1 flex flex-col items-center justify-between w-full min-w-0">
+                    <div className="w-full min-w-0">
+                      <h3 className="text-xs sm:text-[15px] xl:text-base font-extrabold font-display text-[#142029] group-hover:text-emerald-700 transition-colors leading-snug">
                         {leader.name}
                       </h3>
-                      <span className="mt-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F3FAEB] text-[#447313] border border-emerald-200/80 text-[11px] font-bold">
+                      <span className="mt-1.5 inline-flex items-center justify-center px-2 sm:px-2.5 py-0.5 rounded-full bg-[#F3FAEB] text-[#447313] border border-emerald-200/80 text-[10px] sm:text-[11px] font-bold max-w-full">
                         {leader.role}
                       </span>
                     </div>
@@ -362,7 +368,7 @@ export default function About({ onOpenQuote }) {
                     <a
                       href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`Inquiry for ${leader.name}`)}`}
                       aria-label={`Email ${leader.name}`}
-                      className="mt-4 inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#F8FCF9] border border-emerald-200/80 text-[#447313] hover:bg-emerald-600 hover:border-emerald-600 hover:text-white transition-all duration-300 shadow-xs"
+                      className="mt-3 sm:mt-4 inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#F8FCF9] border border-emerald-200/80 text-[#447313] hover:bg-emerald-600 hover:border-emerald-600 hover:text-white transition-all duration-300 shadow-xs"
                     >
                       <Mail className="w-3.5 h-3.5" />
                     </a>

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -15,6 +16,7 @@ const Projects = lazy(() => import('./pages/Projects'));
 const Technologies = lazy(() => import('./pages/Technologies'));
 const Process = lazy(() => import('./pages/Process'));
 const Blog = lazy(() => import('./pages/Blog'));
+const BlogDetail = lazy(() => import('./pages/BlogDetail'));
 const Faq = lazy(() => import('./pages/Faq'));
 const Contact = lazy(() => import('./pages/Contact'));
 
@@ -71,6 +73,7 @@ function AppShell() {
               <Route path="/technologies" element={<Technologies onOpenQuote={handleOpenQuote} />} />
               <Route path="/process" element={<Process onOpenQuote={handleOpenQuote} />} />
               <Route path="/blog" element={<Blog onOpenQuote={handleOpenQuote} />} />
+              <Route path="/blog/:slug" element={<BlogDetail onOpenQuote={handleOpenQuote} />} />
               <Route path="/faq" element={<Faq onOpenQuote={handleOpenQuote} />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<Navigate to="/" replace />} />
@@ -95,10 +98,12 @@ function AppShell() {
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <AppShell />
-      </BrowserRouter>
-    </MotionConfig>
+    <HelmetProvider>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <AppShell />
+        </BrowserRouter>
+      </MotionConfig>
+    </HelmetProvider>
   );
 }

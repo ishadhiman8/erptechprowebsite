@@ -125,7 +125,16 @@ export default function Projects({ onOpenQuote }) {
     <>
       <SEO
         title="Our Projects"
-        description="Explore ERP Tech Pro's portfolio at www.gurudesi.com featuring Website Design, Software Development, Website SEO, and Application Development projects."
+        description="Explore ERP Tech Pro's live websites, portals, SEO campaigns, and software builds from Near Golden Future Library, Roorkee, Haridwar, Uttarakhand - 247667."
+        keywords={[
+          'Website Design Portfolio Roorkee',
+          'School Website Projects Roorkee Uttarakhand',
+        ]}
+        image="/images/project-srl.jpg"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Our Projects', path: '/projects' },
+        ]}
       />
 
       {/* Hero Header */}

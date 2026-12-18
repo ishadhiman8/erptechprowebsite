@@ -77,7 +77,18 @@ export default function Services({ onOpenQuote }) {
     <>
       <SEO
         title="Services"
-        description="Explore ERP Tech Pro's 4 core services at www.gurudesi.com: Website Design, Software Development, Website SEO, and Application Development."
+        description="Explore Website Design, Software Development, Website SEO, Application Development, and 32 specialized web services from ERP Tech Pro, Roorkee, Haridwar, Uttarakhand - 247667."
+        keywords={[
+          'Website Designing Services Roorkee',
+          'Website Development Company Roorkee',
+          'Website SEO Services Roorkee',
+          'Ecommerce Web Designing Roorkee',
+        ]}
+        image="/images/service-web-design.jpg"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ]}
       />
 
       {/* Hero */}
@@ -202,9 +213,7 @@ export default function Services({ onOpenQuote }) {
                         <span className="text-[11px] font-bold uppercase tracking-wider text-[#557365]">
                           Included Sub-Services
                         </span>
-                        <span className="text-[11px] font-bold text-emerald-700">
-                          {SUB_SERVICES.filter((s) => s.parentServiceId === service.id).length} Sub-Pages
-                        </span>
+
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {SUB_SERVICES.filter((s) => s.parentServiceId === service.id).map((sub) => (
@@ -248,32 +257,7 @@ export default function Services({ onOpenQuote }) {
             description={`Browse all ${SUB_SERVICES.length} specialized sub-services across Website Design, Software Development, Website SEO, and Application Development—each with its own dedicated sub-page.`}
           />
 
-          {/* Responsive Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10">
-            {[
-              { id: 'all', label: `All Sub-Services (${SUB_SERVICES.length})` },
-              ...SUB_SERVICE_GROUPS.map((g) => ({
-                id: g.id,
-                label: `${g.title} (${SUB_SERVICES.filter((s) => s.group === g.id).length})`,
-              })),
-            ].map((tab) => {
-              const active = activeGroupFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveGroupFilter(tab.id)}
-                  className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                    active
-                      ? 'bg-gradient-to-r from-[#8CC63F] to-[#599318] text-white shadow-md shadow-emerald-600/20'
-                      : 'bg-[#F6FBF8] text-[#1d2b36] border border-emerald-200 hover:border-emerald-400 hover:text-emerald-800'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+
 
           <div className="space-y-12">
             {visibleGroups.map((group) => {
@@ -357,11 +341,8 @@ export default function Services({ onOpenQuote }) {
                           </ul>
                         </div>
 
-                        <div className="mt-5 pt-4 border-t border-emerald-100 flex items-center justify-between gap-3">
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#557365]">
-                            <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                            {sub.timeline}
-                          </span>
+               <div className="mt-5 pt-4 border-t border-emerald-100 flex items-center justify-between gap-3">
+
                           <Link
                             to={`/services/${sub.id}`}
                             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition-all"
